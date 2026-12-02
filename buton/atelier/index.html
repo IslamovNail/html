@@ -291,8 +291,7 @@ async function cutOut(id,w,ov,isV){
   if(a>.02){d[o]=Math.max(0,Math.min(255,(p0-(1-a)*b0)/a));d[o+1]=Math.max(0,Math.min(255,(p1-(1-a)*b1)/a));d[o+2]=Math.max(0,Math.min(255,(p2-(1-a)*b2)/a))}
   d[o+3]=Math.round(a*255);
   if(a>.18){if(i<minX)minX=i;if(i>maxX)maxX=i;if(j<minY)minY=j;if(j>maxY)maxY=j}
-  if(isV&&(p0+p1+p2-b0-b1-b2)/3>22){if(i<vX0)vX0=i;if(i>vX1)vX1=i;if(j<vY0)vY0=j;if(j>vY1)vY1=j}
-  if(isV&&(p0+p1+p2-b0-b1-b2)/3<=6){d[o+3]=0}}}
+  if(isV&&(p0+p1+p2-b0-b1-b2)/3>14){if(i<vX0)vX0=i;if(i>vX1)vX1=i;if(j<vY0)vY0=j;if(j>vY1)vY1=j}}}
  if(isV&&vX1>vX0){minX=vX0;maxX=vX1;minY=vY0;maxY=vY1}
  x.putImageData(D,0,0);
  if(maxX<=minX){minX=0;minY=0;maxX=W-1;maxY=H-1}
