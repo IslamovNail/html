@@ -336,8 +336,8 @@ function box(x,y,w,h,html){return {x,y,w,h,html}}
 /* geometry of a scene for a given vessel */
 function scene(mode,c,W,H,baseY,cx){
  if(mode==='vase'){const vh=Math.min(H*.3,W*.42),vw=vh*200/262,top=baseY-vh*.985;return {mx:cx,my:top+vh*.065+vh*.3,r0:vh*.03,tilt:1,hmin:vh*.3+H*.12,hmax:1e9,back:null,front:box(cx-vw/2,top,vw,vh,vaseSVG())}}
- if(mode==='box'){const bw=Math.min(W*.5,H*.5),bh=bw*210/240,top=baseY-bh,rim=top+bh*40/210,my=top+bh*.62;return {mx:cx,my,r0:bw*.18,tilt:1.2,hmin:(my-rim)+H*.06,hmax:(my-rim)+H*.17,back:box(cx-bw/2,top,bw,bh,boxBack()),front:box(cx-bw/2,top,bw,bh,boxFront(c))}}
- const cw=Math.min(W*.52,H*.44),ch=cw*300/240,top=baseY-ch;return {mx:cx,my:top+ch*.683,r0:cw*.04,tilt:.72,hmin:ch*.45+H*.1,hmax:1e9,back:box(cx-cw/2,top,cw,ch,paperBack(c)),front:box(cx-cw/2,top,cw,ch,paperFront(c))};
+ if(mode==='box'){const bw=Math.min(W*.5,H*.5),bh=bw*210/240,top=baseY-bh,rim=top+bh*40/210,my=top+bh*.62;return {mx:cx,my,r0:bw*.18,tilt:1.2,hmin:(my-rim)*1.5+H*.04,hmax:(my-rim)*1.5+H*.15,back:box(cx-bw/2,top,bw,bh,boxBack()),front:box(cx-bw/2,top,bw,bh,boxFront(c))}}
+ const cw=Math.min(W*.46,H*.38),ch=cw*300/240,top=baseY-ch;return {mx:cx,my:top+ch*.683,r0:cw*.05,tilt:.8,hmin:ch*.8+H*.06,hmax:1e9,back:box(cx-cw/2,top,cw,ch,paperBack(c)),front:box(cx-cw/2,top,cw,ch,paperFront(c))};
 }
 function place(el,b){if(!b){el.innerHTML='';return}el.style.left=b.x+'px';el.style.top=b.y+'px';el.style.width=b.w+'px';el.style.height=b.h+'px';el.innerHTML=b.html}
 /* 3D: each stem has a tilt t and an azimuth phi; theta rotates the whole bouquet */
