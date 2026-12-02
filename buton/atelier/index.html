@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бутон — собери свой букет</title>
-<meta name="description" content="Флористическое ателье «Бутон». Соберите букет сами: выбирайте цветы — они встают в вазу прямо на экране. Доставка за 60 минут.">
+<meta name="description" content="Флористическое ателье «Бутон». Соберите букет сами: в бумаге, в вазе или в шляпной коробке — и поверните его на 360°. Доставка за 60 минут.">
 <meta name="theme-color" content="#ECE8E3">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,16 @@ p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}img{display:
 /* atelier */
 .atelier{position:relative;background:radial-gradient(ellipse 60% 70% at 30% 20%,#F7F5F1 0%,rgba(247,245,241,0) 70%),linear-gradient(180deg,var(--wall) 0%,var(--wall2) 100%);overflow:hidden}
 .at-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;padding-top:18px;padding-bottom:26px}
-.stage{position:relative;height:min(78svh,760px);min-height:520px;user-select:none;-webkit-user-select:none}
+.stage{position:relative;height:min(78svh,760px);min-height:520px;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+.stage.drag{cursor:grabbing}
+.layer{position:absolute;pointer-events:none}.layer svg{width:100%;height:100%;display:block;overflow:visible}
+.stage.morph .stem,.stage.morph .stem .rot{transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.stage .plinth{transition:opacity .5s,transform .6s}
+.stage.m-paper .plinth{opacity:0;transform:translateX(-28%) translateY(30px)}
+.modes{position:absolute;right:0;top:2%;z-index:260;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(246,243,239,.8);border:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modes button{border:0;background:transparent;border-radius:999px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.modes button.on{background:var(--ink);color:#F6F3EF}
+.rot360{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(2% + 52px);z-index:255;font-size:12px;color:var(--muted);letter-spacing:.08em;pointer-events:none;transition:opacity .6s;white-space:nowrap}
 .title{position:absolute;left:0;top:4%;z-index:1;pointer-events:none;line-height:.82}
 .title .l1{display:block;font-family:var(--head);font-weight:300;font-size:clamp(56px,9vw,132px);letter-spacing:.06em;text-transform:uppercase}
 .title .l2{display:block;font-family:var(--script);font-size:clamp(70px,11vw,170px);margin:-.08em 0 0 .9em;color:var(--ink)}
@@ -53,20 +62,20 @@ p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}img{display:
 .plinth .face{position:absolute;inset:6% 0 0 0;background:linear-gradient(90deg,#CFC9C1 0%,#DDD8D1 38%,#D3CEC6 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),-30px 30px 60px -30px rgba(38,33,29,.35)}
 .plinth .face::after{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
 .plinth .topf{position:absolute;left:0;right:0;top:0;height:6%;background:linear-gradient(180deg,#EFEBE6,#E2DDD6);box-shadow:inset 0 -1px 0 rgba(38,33,29,.08)}
-.vase{position:absolute;z-index:40;pointer-events:none;filter:drop-shadow(-14px 10px 12px rgba(38,33,29,.16))}
-.vase svg{width:100%;height:100%;display:block}
-.stems{position:absolute;inset:0;z-index:20}
+.stems{position:absolute;inset:0;z-index:20;pointer-events:none}
 .stem{position:absolute;width:0;height:0}
 .stem .rot{position:absolute;left:0;top:0;width:0;height:0}
-.stem img{position:absolute;max-width:none;animation:sway var(--sd,7s) ease-in-out infinite alternate;animation-delay:var(--sdl,0s);filter:drop-shadow(-6px 8px 10px rgba(38,33,29,.14))}
+.stem img{position:absolute;max-width:none;animation:sway var(--sd,7s) ease-in-out infinite alternate;animation-delay:var(--sdl,0s);will-change:transform}
 .stem img.mb{mix-blend-mode:multiply;filter:none}
 @keyframes sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
-.hint{position:absolute;right:2%;top:8%;z-index:6;max-width:220px;font-family:var(--head);font-style:italic;font-size:21px;line-height:1.25;color:var(--muted);transition:opacity .5s}
+.hint{position:absolute;right:2%;top:14%;z-index:6;max-width:220px;font-family:var(--head);font-style:italic;font-size:21px;line-height:1.25;color:var(--muted);transition:opacity .5s}
 .hint b{font-family:var(--script);font-style:normal;font-weight:400;font-size:30px;color:var(--accent)}
-.toolbar{position:absolute;left:0;bottom:2%;z-index:60;display:flex;gap:8px;flex-wrap:wrap}
+.toolbar{position:absolute;left:0;bottom:2%;z-index:260;display:flex;gap:8px;flex-wrap:wrap}
 .ibtn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(246,243,239,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-weight:600;font-size:13px;cursor:pointer}
 .ibtn:disabled{opacity:.4;cursor:default}
-.count{position:absolute;right:0;bottom:2%;z-index:60;text-align:right}
+.ibtn.on{background:var(--ink);color:#F6F3EF;border-color:var(--ink)}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;vertical-align:-3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.count{position:absolute;right:0;bottom:2%;z-index:260;text-align:right}
 .count b{display:block;font-family:var(--head);font-size:44px;line-height:1;font-weight:400}
 .count span{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
 
@@ -126,6 +135,10 @@ p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}img{display:
  .title{top:2%}
  .title .l2{margin-left:.4em}.title .l3{margin-left:.9em}
  .plinth{width:58%;height:26%;transform:translateX(-36%)}
+ .stage.m-paper .plinth{transform:translateX(-36%) translateY(30px)}
+ .modes{top:auto;bottom:calc(2% + 54px);right:auto;left:0}
+ .modes button{padding:8px 11px}
+ .rot360{bottom:calc(2% + 108px)}
  .count b{font-size:34px}
  .fl{width:104px}.fl .pic{height:100px}.fl .pic img{max-height:100px}
 }
@@ -176,13 +189,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="atelier" id="atelier">
 <div class="wrap at-grid">
 <div>
-<div class="stage" id="stage">
+<div class="stage m-paper" id="stage">
 <h1 class="title" aria-label="Собери свой букет"><span class="l1">Собери</span><span class="l2">свой</span><span class="l3">букет</span></h1>
-<p class="hint" id="hint">Выбирайте цветы внизу — каждый <b>сам встанет</b> в вазу</p>
-<div class="stems" id="stems"></div>
+<p class="hint" id="hint">Выбирайте цветы внизу — каждый <b>сам встанет</b> в букет</p>
+<div class="modes" id="modes" role="group" aria-label="Подача"></div>
 <div class="plinth" id="plinth"><div class="topf"></div><div class="face"></div></div>
-<div class="vase" id="vase"></div>
-<div class="toolbar"><button class="ibtn" type="button" id="undo" disabled>← Убрать последний</button><button class="ibtn" type="button" id="clear" disabled>Очистить</button></div>
+<div class="layer" id="back" style="z-index:8"></div>
+<div class="stems" id="stems"></div>
+<div class="layer" id="front" style="z-index:200"></div>
+<p class="rot360" id="rotHint">← тяните, чтобы повернуть букет →</p>
+<div class="toolbar"><button class="ibtn" type="button" id="undo" disabled>← Убрать</button><button class="ibtn" type="button" id="clear" disabled>Очистить</button><button class="ibtn" type="button" id="spin" aria-pressed="false">↻ 360°</button></div>
 <div class="count"><b id="cnt">0</b><span>стеблей</span></div>
 </div>
 <div class="tray-wrap">
@@ -194,11 +210,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <aside class="panel" aria-label="Ваш букет">
 <div><p class="kicker">Ваш букет</p><h2>Флорист соберёт <i>точно так</i></h2></div>
 <div><p class="lbl" style="margin-bottom:8px">Или начните с идеи</p><div class="chips" id="presets"></div></div>
+<div><p class="lbl" style="margin-bottom:8px">Подача</p><div class="opts" id="mopts"></div></div>
+<div id="colBox"><p class="lbl" style="margin-bottom:8px" id="colLbl">Цвет бумаги</p><div class="opts" id="cols"></div></div>
 <div><p class="lbl" style="margin-bottom:8px">Состав</p><ul class="comp" id="comp"></ul></div>
-<div><p class="lbl" style="margin-bottom:8px">Подача</p><div class="opts" id="wraps"></div></div>
 <div><p class="lbl" style="margin-bottom:8px">Текст открытки</p><textarea class="cardta" id="card" maxlength="200" placeholder="Например: «С днём рождения, мама»"></textarea></div>
 <div class="tot"><span style="font-weight:600">Итого</span><b id="total">0 ₸</b></div>
-<a class="btn btn-ink" id="order" href="#contacts" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+<a class="btn btn-ink" id="order" href="#atelier" target="_blank" rel="noopener">Заказать в WhatsApp</a>
 <p class="note">Пришлём фото готового букета перед отправкой. Доставка по городу — 60 минут.</p>
 </aside>
 </div>
@@ -206,7 +223,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="sec" id="sets">
 <div class="wrap">
-<div class="sec-head reveal"><h2>Композиции <i>от флориста</i></h2><p>Нажмите «Собрать» — композиция встанет в вазу в конструкторе, и её можно изменить.</p></div>
+<div class="sec-head reveal"><h2>Композиции <i>от флориста</i></h2><p>Букеты в бумаге, в вазе и в шляпной коробке. Нажмите «Собрать» — композиция появится в конструкторе, и её можно изменить.</p></div>
 <div class="sets" id="setsGrid"></div>
 </div>
 </section>
@@ -215,7 +232,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <div class="wrap">
 <div class="sec-head reveal"><h2>Как мы <i>работаем</i></h2></div>
 <div class="steps">
-<div class="stp reveal"><span class="n">i.</span><h3>Вы собираете</h3><p>Выбираете цветы, подачу и пишете текст открытки. Цена видна сразу.</p></div>
+<div class="stp reveal"><span class="n">i.</span><h3>Вы собираете</h3><p>Выбираете цветы и подачу — букет, ваза или коробка. Поворачиваете, смотрите со всех сторон. Цена видна сразу.</p></div>
 <div class="stp reveal"><span class="n">ii.</span><h3>Флорист повторяет</h3><p>Собираем ваш букет из утренней поставки — стебель к стеблю, как на экране.</p></div>
 <div class="stp reveal"><span class="n">iii.</span><h3>Фото перед отправкой</h3><p>Присылаем фото готового букета. Нравится — курьер выезжает, доставка за 60 минут.</p></div>
 </div>
@@ -240,33 +257,35 @@ const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';
 const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?w='+w+'&q=82&auto=format';
 const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const canAnim=!!Element.prototype.animate;
+const D2R=Math.PI/180;
 
-/* Flowers (Unsplash, free license). hf = height of the stem on stage (share of stage height). ov = anchor override in % of the photo */
+/* Flowers (Unsplash, free license). hf = stem height (share of stage height). ov = stem-end override in % of the photo */
 const F={
- ranun:{n:'Ранункулюс',ids:['1691600350942-a1b06c4b2113'],price:1300,hf:0.5,days:'7–10 дней'},
- rose:{n:'Роза белая',ids:['1610247672619-df289f408ff2'],price:1200,hf:0.46,days:'7–10 дней'},
- peony:{n:'Пион',ids:['1689108125176-96f7d5e9cd54'],price:2500,hf:0.42,days:'5–7 дней',ov:[38,99]},
- eust:{n:'Эустома',ids:['1691600351129-aa74efee2b18','1691600351105-f733568e8268'],price:1100,hf:0.56,days:'10–14 дней'},
- poppy:{n:'Мак',ids:['1623945743718-fb23660c1207','1623824079079-6f6c4bb53135','1623941008553-51eaffeae4c4'],price:900,hf:0.36,days:'4–6 дней'},
- amar:{n:'Гиппеаструм',ids:['1649219088222-33f44270bdcb'],price:2200,hf:0.42,days:'10–14 дней'},
- tulip:{n:'Тюльпан',ids:['1525310072745-f49212b5ac6d'],price:700,hf:0.46,days:'5–7 дней',ov:[47,95]},
- frees:{n:'Фрезия',ids:['1712309566108-85422f2466ff'],price:900,hf:0.42,days:'7–10 дней'},
- lily:{n:'Лилия',ids:['1580595999172-787970a962d8'],price:1800,hf:0.4,days:'10–14 дней'},
- orch:{n:'Орхидея',ids:['1611820135074-e2d0e3e92322'],price:2800,hf:0.28,days:'14+ дней'},
- dahl:{n:'Георгин',ids:['1636667447494-fbaffa50f34c'],price:1500,hf:0.26,days:'5–7 дней'},
- anth:{n:'Антуриум',ids:['1548031101-42105b053869'],price:1600,hf:0.28,days:'14+ дней'},
- carn:{n:'Гвоздика',ids:['1604391659919-0cb8c6bb0966'],price:600,hf:0.3,days:'14–21 день'},
- euc:{n:'Эвкалипт',ids:['1533038590840-1cde6e668a91'],price:300,hf:0.5,days:'14+ дней'}
+ ranun:{n:'Ранункулюс',ids:['1691600350942-a1b06c4b2113'],price:1300,hf:.5,days:'7–10 дней'},
+ rose:{n:'Роза белая',ids:['1610247672619-df289f408ff2'],price:1200,hf:.46,days:'7–10 дней'},
+ peony:{n:'Пион',ids:['1689108125176-96f7d5e9cd54'],price:2500,hf:.42,days:'5–7 дней',ov:[38,99]},
+ eust:{n:'Эустома',ids:['1691600351129-aa74efee2b18','1691600351105-f733568e8268'],price:1100,hf:.56,days:'10–14 дней'},
+ poppy:{n:'Мак',ids:['1623945743718-fb23660c1207','1623824079079-6f6c4bb53135','1623941008553-51eaffeae4c4'],price:900,hf:.36,days:'4–6 дней'},
+ amar:{n:'Гиппеаструм',ids:['1649219088222-33f44270bdcb'],price:2200,hf:.42,days:'10–14 дней'},
+ tulip:{n:'Тюльпан',ids:['1525310072745-f49212b5ac6d'],price:700,hf:.46,days:'5–7 дней',ov:[47,95]},
+ frees:{n:'Фрезия',ids:['1712309566108-85422f2466ff'],price:900,hf:.42,days:'7–10 дней'},
+ lily:{n:'Лилия',ids:['1580595999172-787970a962d8'],price:1800,hf:.4,days:'10–14 дней'},
+ orch:{n:'Орхидея',ids:['1611820135074-e2d0e3e92322'],price:2800,hf:.28,days:'14+ дней'},
+ dahl:{n:'Георгин',ids:['1636667447494-fbaffa50f34c'],price:1500,hf:.26,days:'5–7 дней'},
+ anth:{n:'Антуриум',ids:['1548031101-42105b053869'],price:1600,hf:.28,days:'14+ дней'},
+ carn:{n:'Гвоздика',ids:['1604391659919-0cb8c6bb0966'],price:600,hf:.3,days:'14–21 день'},
+ euc:{n:'Эвкалипт',ids:['1533038590840-1cde6e668a91'],price:300,hf:.5,days:'14+ дней'}
 };
 const ORDER=['ranun','poppy','rose','peony','eust','amar','tulip','frees','lily','orch','dahl','anth','carn','euc'];
+const MODES={paper:{n:'Букет',d:'в бумаге с лентой',p:1000},vase:{n:'В вазе',d:'ваза в подарок',p:3500},box:{n:'Коробка',d:'шляпная, с аквабоксом',p:3000}};
+const COLS=[{n:'Крафт',c1:'#DCC09E',c2:'#AE865E',rb:'#7A2E3A',p:0},{n:'Пудровая',c1:'#F4E0DF',c2:'#D4AAAD',rb:'#9C3B3F',p:200},{n:'Белая',c1:'#FCFAF7',c2:'#D6CFC7',rb:'#B9727A',p:0},{n:'Чёрная',c1:'#4A4541',c2:'#1C1A19',rb:'#E6D3BE',p:200}];
 const PRESETS=[
- {n:'Нежное утро',why:'Ранункулюсы, белые розы и эустома — мягко и светло.',seq:['euc','ranun','rose','eust','ranun','carn','rose','eust','ranun']},
- {n:'Маковое поле',why:'Невесомые маки с эвкалиптом и фрезией — как с летнего луга.',seq:['euc','poppy','poppy','frees','poppy','poppy','euc','poppy']},
- {n:'Икэбана',why:'Три акцента и воздух: гиппеаструм, антуриум и орхидея.',seq:['euc','amar','anth','orch']},
- {n:'Белый сад',why:'Пионы, белые розы, лилия и фрезия — торжественно и чисто.',seq:['euc','peony','rose','lily','frees','peony','rose','euc']},
- {n:'Яркий',why:'Георгины, антуриумы и тюльпаны — праздник с порога.',seq:['euc','dahl','tulip','anth','amar','dahl','tulip','anth']}
+ {n:'Нежное утро',mode:'paper',col:1,why:'Ранункулюсы, белые розы и эустома в пудровой бумаге — мягко и светло.',seq:['euc','ranun','rose','eust','ranun','carn','rose','eust','ranun']},
+ {n:'Маковое поле',mode:'paper',col:0,why:'Невесомые маки с эвкалиптом и фрезией в крафте — как с летнего луга.',seq:['euc','poppy','poppy','frees','poppy','poppy','euc','poppy']},
+ {n:'Икэбана',mode:'vase',col:0,why:'Без букета: три акцента в керамической вазе — гиппеаструм, антуриум и орхидея.',seq:['euc','amar','anth','orch']},
+ {n:'Белый сад',mode:'paper',col:2,why:'Пионы, белые розы, лилия и фрезия в белой бумаге — торжественно и чисто.',seq:['euc','peony','rose','lily','frees','peony','rose','euc']},
+ {n:'Яркий',mode:'box',col:3,why:'Без букета: георгины, антуриумы и тюльпаны в чёрной шляпной коробке.',seq:['dahl','tulip','anth','dahl','amar','tulip','anth','dahl','carn']}
 ];
-const WRAPS=[{n:'В вазе',d:'ваза в подарок',p:3500},{n:'Крафт',d:'бумага и лента',p:1000},{n:'Шляпная коробка',d:'с аквабоксом',p:3000},{n:'Без упаковки',d:'только лента',p:300}];
 
 /* ---------- cut-out engine: removes the light photo background in the browser ---------- */
 const cache={};let cutOK=true;
@@ -276,7 +295,7 @@ async function cutOut(id,w,ov){
  const img=await loadImg(U(id,w),true);
  const W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
- const D=x.getImageData(0,0,W,H),d=D.data,B=Math.max(4,Math.round(W*.02));
+ const Dd=x.getImageData(0,0,W,H),d=Dd.data,B=Math.max(4,Math.round(W*.02));
  const rows=new Float32Array(H*6);
  for(let j=0;j<H;j++){for(let ch=0;ch<3;ch++){let l=0,r=0;for(let i=0;i<B;i++){l+=d[(j*W+i)*4+ch];r+=d[(j*W+W-1-i)*4+ch]}rows[j*6+ch]=l/B;rows[j*6+3+ch]=r/B}}
  const R=8,sm=new Float32Array(H*6);
@@ -290,7 +309,7 @@ async function cutOut(id,w,ov){
   if(a>.02){d[o]=Math.max(0,Math.min(255,(p0-(1-a)*b0)/a));d[o+1]=Math.max(0,Math.min(255,(p1-(1-a)*b1)/a));d[o+2]=Math.max(0,Math.min(255,(p2-(1-a)*b2)/a))}
   d[o+3]=Math.round(a*255);
   if(a>.18){if(i<minX)minX=i;if(i>maxX)maxX=i;if(j<minY)minY=j;if(j>maxY)maxY=j}}}
- x.putImageData(D,0,0);
+ x.putImageData(Dd,0,0);
  if(maxX<=minX){minX=0;minY=0;maxX=W-1;maxY=H-1}
  let ax,ay;
  if(ov){ax=ov[0]/100*W;ay=ov[1]/100*H}else{let s=0,n=0;for(let j=maxY;j>=Math.max(minY,maxY-Math.round(H*.015));j--){for(let i=minX;i<=maxX;i++){if(d[(j*W+i)*4+3]>140){s+=i;n++}}}ax=n?s/n:(minX+maxX)/2;ay=maxY}
@@ -299,90 +318,140 @@ async function cutOut(id,w,ov){
  const url=await new Promise(r=>o.toBlob(b=>r(b?URL.createObjectURL(b):o.toDataURL()),'image/png'));
  return {url,w:cw,h:chh,ax:(ax-minX)/cw,ay:Math.min(1,(ay-minY)/chh),cut:true};
 }
-function getCut(id,ov,big){
- const key=id+(big?'b':'');
- if(!cache[key])cache[key]=(cutOK?cutOut(id,big?900:640,ov):Promise.reject()).catch(()=>{cutOK=false;return loadImg(U(id,big?900:640)).then(i=>({url:i.src,w:i.naturalWidth,h:i.naturalHeight,ax:ov?ov[0]/100:.5,ay:ov?ov[1]/100:.995,cut:false}))});
- return cache[key];
+function getCut(id,ov){
+ if(!cache[id])cache[id]=(cutOK?cutOut(id,640,ov):Promise.reject()).catch(()=>{cutOK=false;return loadImg(U(id,640)).then(i=>({url:i.src,w:i.naturalWidth,h:i.naturalHeight,ax:ov?ov[0]/100:.5,ay:ov?ov[1]/100:.995,cut:false}))});
+ return cache[id];
 }
 
-/* ---------- stage ---------- */
-const stage=$('#stage'),stemsEl=$('#stems'),vaseEl=$('#vase'),plinth=$('#plinth');
-let vaseInfo=null,mouth={x:0,y:0},items=[],varIdx={};
+/* ---------- vessels: vase, paper wrap, hat box (drawn) ---------- */
+let un=0;
 const VP='M80 16 C80 40 88 54 84 72 C70 98 22 120 20 172 C18 216 52 250 72 254 L130 254 C150 250 182 216 180 172 C178 120 130 98 116 72 C112 54 120 40 120 16 Z';
-let vn=0;function vaseSVG(){const u='v'+(vn++);return '<svg viewBox="0 0 200 262" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="'+u+'g" x1="0" x2="1"><stop offset="0" stop-color="#BDB5AC"/><stop offset=".28" stop-color="#EFEBE6"/><stop offset=".42" stop-color="#FBF9F6"/><stop offset=".7" stop-color="#E2DCD4"/><stop offset="1" stop-color="#A9A097"/></linearGradient><radialGradient id="'+u+'r" cx=".36" cy=".62" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="'+u+'b" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a5048" stop-opacity=".28"/></linearGradient><filter id="'+u+'n"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .3 0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><ellipse cx="102" cy="256" rx="62" ry="6" fill="#3a332d" opacity=".18"/><path d="'+VP+'" fill="url(#'+u+'g)"/><path d="'+VP+'" fill="url(#'+u+'r)"/><path d="'+VP+'" fill="url(#'+u+'b)"/><path d="'+VP+'" fill="#fff" filter="url(#'+u+'n)"/><ellipse cx="100" cy="16" rx="20" ry="5.5" fill="#F7F4F0"/><ellipse cx="100" cy="16.6" rx="15.5" ry="3.8" fill="#9E958B"/></svg>'}
-const vaseP=Promise.resolve({w:200,h:262});
-function angleFor(i){if(i===0)return 0;const k=Math.ceil(i/2),s=i%2?-1:1;return s*Math.min(50,5+k*7.5)+((i*37)%7-3)}
-function layoutVase(){
- if(!vaseInfo)return;
- const S=stage.getBoundingClientRect(),P=plinth.getBoundingClientRect();
- const vh=Math.min(S.height*.29,P.width*.9),vw=vh*vaseInfo.w/vaseInfo.h;
- const cx=P.left-S.left+P.width*.5,top=P.top-S.top+P.height*.05-vh*.985;
- vaseEl.style.width=vw+'px';vaseEl.style.height=vh+'px';vaseEl.style.left=(cx-vw/2)+'px';vaseEl.style.top=top+'px';
- mouth={x:cx,y:top+vh*.065,vh};
+function vaseSVG(){const u='v'+(un++);return '<svg viewBox="0 0 200 262" aria-hidden="true"><defs><linearGradient id="'+u+'g" x1="0" x2="1"><stop offset="0" stop-color="#BDB5AC"/><stop offset=".28" stop-color="#EFEBE6"/><stop offset=".42" stop-color="#FBF9F6"/><stop offset=".7" stop-color="#E2DCD4"/><stop offset="1" stop-color="#A9A097"/></linearGradient><radialGradient id="'+u+'r" cx=".36" cy=".62" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="'+u+'b" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a5048" stop-opacity=".28"/></linearGradient></defs><ellipse cx="96" cy="257" rx="70" ry="6" fill="#3a332d" opacity=".16"/><path d="'+VP+'" fill="url(#'+u+'g)"/><path d="'+VP+'" fill="url(#'+u+'r)"/><path d="'+VP+'" fill="url(#'+u+'b)"/><ellipse cx="100" cy="16" rx="20" ry="5.5" fill="#F7F4F0"/><ellipse cx="100" cy="16.6" rx="15.5" ry="3.8" fill="#9E958B"/></svg>'}
+function bowSVG(rb,x,y){return '<path d="M'+x+' '+y+' C'+(x-24)+' '+(y-31)+' '+(x-54)+' '+(y-21)+' '+(x-40)+' '+(y+3)+' C'+(x-30)+' '+(y+19)+' '+(x-10)+' '+(y+11)+' '+x+' '+y+'Z" fill="'+rb+'"/><path d="M'+x+' '+y+' C'+(x+24)+' '+(y-31)+' '+(x+54)+' '+(y-21)+' '+(x+40)+' '+(y+3)+' C'+(x+30)+' '+(y+19)+' '+(x+10)+' '+(y+11)+' '+x+' '+y+'Z" fill="'+rb+'"/><path d="M'+(x-4)+' '+(y+3)+' L'+(x-16)+' '+(y+51)+' L'+(x-7)+' '+(y+46)+' L'+(x-2)+' '+(y+53)+'Z" fill="'+rb+'"/><path d="M'+(x+4)+' '+(y+3)+' L'+(x+18)+' '+(y+49)+' L'+(x+9)+' '+(y+45)+' L'+(x+4)+' '+(y+53)+'Z" fill="'+rb+'"/><ellipse cx="'+x+'" cy="'+(y+1)+'" rx="8" ry="7" fill="'+rb+'"/><path d="M'+(x-36)+' '+(y-8)+' C'+(x-26)+' '+(y-18)+' '+(x-14)+' '+(y-12)+' '+(x-6)+' '+(y-3)+'" stroke="rgba(255,255,255,.3)" stroke-width="2" fill="none"/>'}
+function paperBack(c){const u='p'+(un++);return '<svg viewBox="0 0 240 300" aria-hidden="true"><defs><linearGradient id="'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c.c1+'"/><stop offset=".6" stop-color="'+c.c2+'"/></linearGradient></defs><path d="M2 60 C26 8 84 -6 120 22 C156 -6 214 4 238 48 L168 290 L72 290 Z" fill="url(#'+u+')"/><path d="M2 60 C26 8 84 -6 120 22 C156 -6 214 4 238 48" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/><path d="M120 22 L120 270" stroke="rgba(0,0,0,.07)" stroke-width="2"/></svg>'}
+function paperFront(c){const u='q'+(un++);return '<svg viewBox="0 0 240 300" aria-hidden="true"><defs><linearGradient id="'+u+'" x1="0" x2="1"><stop offset="0" stop-color="'+c.c2+'"/><stop offset=".42" stop-color="'+c.c1+'"/><stop offset="1" stop-color="'+c.c2+'"/></linearGradient></defs><ellipse cx="120" cy="297" rx="64" ry="5" fill="#3a332d" opacity=".16"/><path d="M4 76 C56 100 150 104 236 64 L152 288 Q120 298 88 288 Z" fill="url(#'+u+')"/><path d="M4 76 C56 100 150 104 236 64" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.2"/><path d="M42 92 L100 290" stroke="rgba(0,0,0,.08)" stroke-width="2" fill="none"/><path d="M192 84 L142 290" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none"/><path d="M56 202 Q120 220 184 200" fill="none" stroke="'+c.rb+'" stroke-width="11" stroke-linecap="round"/>'+bowSVG(c.rb,120,211)+'</svg>'}
+function boxBack(){return '<svg viewBox="0 0 240 210" aria-hidden="true"><ellipse cx="120" cy="40" rx="112" ry="26" fill="#2A2421"/><ellipse cx="120" cy="45" rx="102" ry="19" fill="#161210"/></svg>'}
+function boxFront(c){const u='x'+(un++);return '<svg viewBox="0 0 240 210" aria-hidden="true"><defs><linearGradient id="'+u+'" x1="0" x2="1"><stop offset="0" stop-color="'+c.c2+'"/><stop offset=".38" stop-color="'+c.c1+'"/><stop offset="1" stop-color="'+c.c2+'"/></linearGradient></defs><ellipse cx="120" cy="203" rx="106" ry="6" fill="#3a332d" opacity=".18"/><path d="M8 40 L8 178 A112 26 0 0 0 232 178 L232 40 A112 26 0 0 1 8 40 Z" fill="url(#'+u+')"/><path d="M8 40 A112 26 0 0 0 232 40" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/><path d="M8 116 A112 26 0 0 0 232 116" fill="none" stroke="'+c.rb+'" stroke-width="12"/><text x="120" y="172" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="19" letter-spacing="7" fill="'+c.rb+'">БУТОН</text></svg>'}
+function box(x,y,w,h,html){return {x,y,w,h,html}}
+/* geometry of a scene for a given vessel */
+function scene(mode,c,W,H,baseY,cx){
+ if(mode==='vase'){const vh=Math.min(H*.3,W*.42),vw=vh*200/262,top=baseY-vh*.985;return {mx:cx,my:top+vh*.065+vh*.3,r0:vh*.03,tilt:1,hmin:vh*.3+H*.12,hmax:1e9,back:null,front:box(cx-vw/2,top,vw,vh,vaseSVG())}}
+ if(mode==='box'){const bw=Math.min(W*.5,H*.5),bh=bw*210/240,top=baseY-bh,rim=top+bh*40/210,my=top+bh*.62;return {mx:cx,my,r0:bw*.18,tilt:1.2,hmin:(my-rim)+H*.06,hmax:(my-rim)+H*.17,back:box(cx-bw/2,top,bw,bh,boxBack()),front:box(cx-bw/2,top,bw,bh,boxFront(c))}}
+ const cw=Math.min(W*.52,H*.44),ch=cw*300/240,top=baseY-ch;return {mx:cx,my:top+ch*.683,r0:cw*.04,tilt:.72,hmin:ch*.45+H*.1,hmax:1e9,back:box(cx-cw/2,top,cw,ch,paperBack(c)),front:box(cx-cw/2,top,cw,ch,paperFront(c))};
 }
-function stemNode(it,i){
- const S=stage.getBoundingClientRect(),info=it.info,f=F[it.k];
- const ang=it.ang,depth=1-Math.min(1,Math.abs(ang)/55)*.16;
- const h=S.height*f.hf*.64*it.sc*depth*(S.width<600?.96:1)+mouth.vh*.32,w=h*info.w/info.h;
- const el=it.el||document.createElement('div');el.className='stem';
- el.style.left=(mouth.x+((i%3)-1)*mouth.vh*.04)+'px';el.style.top=(mouth.y+mouth.vh*.3)+'px';el.style.zIndex=String(10+Math.round(20-Math.abs(ang)/3)+i);
- if(!it.el){el.innerHTML='<div class="rot"><img alt="'+f.n+'" draggable="false"'+(info.cut?'':' class="mb"')+'></div>';it.el=el;stemsEl.appendChild(el)}
- const rot=el.firstChild,img=rot.firstChild;rot.style.transform='rotate('+ang+'deg)';
- img.src=info.url;img.style.width=w+'px';img.style.height=h+'px';img.style.left=(-info.ax*w)+'px';img.style.top=(-info.ay*h)+'px';
- img.style.transformOrigin=(info.ax*100)+'% '+(info.ay*100)+'%';img.style.setProperty('--sd',(6+(i%4))+'s');img.style.setProperty('--sdl',(-(i*1.3)%5)+'s');
- return el;
+function place(el,b){if(!b){el.innerHTML='';return}el.style.left=b.x+'px';el.style.top=b.y+'px';el.style.width=b.w+'px';el.style.height=b.h+'px';el.innerHTML=b.html}
+/* 3D: each stem has a tilt t and an azimuth phi; theta rotates the whole bouquet */
+function tiltFor(i){return i===0?3:Math.min(46,12+(i%5)*7+Math.floor(i/5)*3)}
+function proj(it,th,sc){
+ const a=(it.phi+th)*D2R,t=it.t*sc.tilt*D2R;
+ const sx=Math.sin(t)*Math.sin(a),sz=Math.sin(t)*Math.cos(a),sy=Math.cos(t);
+ const lean=Math.atan2(sx,sy)/D2R,lf=Math.max(.6,Math.hypot(sx,sy)),ds=1+.1*sz;
+ return {lean,lf,ds,dx:Math.sin(a)*sc.r0,z:100+Math.round(sz*40),tr:'rotate('+lean.toFixed(2)+'deg) scale('+ds.toFixed(3)+','+(ds*lf).toFixed(3)+')'};
 }
-function relayout(){layoutVase();items.forEach((it,i)=>stemNode(it,i))}
-let ro=null;if('ResizeObserver' in window){ro=new ResizeObserver(()=>relayout());ro.observe(stage)}else window.addEventListener('resize',relayout);
+function stemHeight(f,it,H,sc){let h=H*f.hf*.64*it.sc;h=Math.max(h,sc.hmin*(.92+it.sc*.12));h=Math.min(h,sc.hmax*(.85+it.sc*.2));return h}
 
-let queue=Promise.resolve(),busy=0;
-function add(k,fromEl,quiet){
- const f=F[k];if(items.length>=24){toast('В вазу помещается до 24 стеблей');return Promise.resolve()}
- const vi=(varIdx[k]=(varIdx[k]||0)+1)-1,id=f.ids[vi%f.ids.length];
- const idx=items.length,it={k,id,ang:angleFor(idx),sc:.9+((idx*53)%21)/100};items.push(it);
- busy++;update();
- return Promise.all([vaseP,getCut(id,f.ov)]).then(([,info])=>{
-  it.info=info;if(items.indexOf(it)<0){busy--;return}
-  const el=stemNode(it,items.indexOf(it));
-  if(canAnim&&!reduce){
-   let dx=0,dy=-stage.clientHeight*.5;
-   if(fromEl){const a=fromEl.getBoundingClientRect(),s=stage.getBoundingClientRect();dx=a.left+a.width/2-(s.left+mouth.x);dy=a.top+a.height*.8-(s.top+mouth.y)}
-   el.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.35)',opacity:.2},{opacity:1,offset:.3},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.75,.25,1)'});
-   el.firstChild.animate([{transform:'rotate('+(it.ang-70)+'deg)'},{transform:'rotate('+(it.ang+6)+'deg)',offset:.75},{transform:'rotate('+it.ang+'deg)'}],{duration:1100,easing:'cubic-bezier(.2,.75,.25,1)'});
-  }
-  busy--;update();
- }).catch(()=>{busy--;items.splice(items.indexOf(it),1);update();if(!quiet)toast('Фото не загрузилось — попробуйте ещё раз')});
+/* ---------- main stage ---------- */
+const stage=$('#stage'),stemsEl=$('#stems'),plinth=$('#plinth'),backEl=$('#back'),frontEl=$('#front');
+let mode='paper',col=1,theta=0,SC=null,items=[],varIdx={};
+function computeScene(){
+ const S=stage.getBoundingClientRect(),P=plinth.getBoundingClientRect();
+ const cx=P.left-S.left+P.width/2,pTop=P.top-S.top+P.height*.05;
+ const baseY=mode==='paper'?S.height*.95:pTop;
+ SC=scene(mode,COLS[col],S.width,S.height,baseY,cx);SC.W=S.width;SC.H=S.height;
+ place(backEl,SC.back);place(frontEl,SC.front);
 }
-function removeLast(){const it=items.pop();if(it&&it.el){const el=it.el;if(canAnim&&!reduce){el.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-40px)'}],{duration:350}).onfinish=()=>el.remove()}else el.remove()}update()}
+function stemNode(it){
+ const info=it.info,f=F[it.k];
+ const h=stemHeight(f,it,SC.H,SC),w=h*info.w/info.h;
+ let el=it.el;
+ if(!el){el=document.createElement('div');el.className='stem';el.innerHTML='<div class="rot"><img alt="'+f.n+'" draggable="false"'+(info.cut?'':' class="mb"')+'></div>';it.el=el;stemsEl.appendChild(el)}
+ const img=el.firstChild.firstChild;img.src=info.url;img.style.width=w+'px';img.style.height=h+'px';img.style.left=(-info.ax*w)+'px';img.style.top=(-info.ay*h)+'px';
+ img.style.transformOrigin=(info.ax*100)+'% '+(info.ay*100)+'%';img.style.setProperty('--sd',(6+(it.i%4))+'s');img.style.setProperty('--sdl',(-(it.i*1.3)%5)+'s');
+ orient(it);return el;
+}
+function orient(it){const p=proj(it,theta,SC);it.el.style.left=(SC.mx+p.dx)+'px';it.el.style.top=SC.my+'px';it.el.style.zIndex=String(p.z);it.el.firstChild.style.transform=p.tr;return p}
+function applyTheta(){for(const it of items)if(it.el)orient(it)}
+function relayout(){computeScene();items.forEach(it=>{if(it.info)stemNode(it)})}
+if('ResizeObserver' in window){new ResizeObserver(()=>relayout()).observe(stage)}else window.addEventListener('resize',relayout);
+function setMode(m,c,animate){
+ if(m===mode&&(c===undefined||c===col))return;mode=m;if(c!==undefined)col=c;
+ stage.classList.remove('m-paper','m-vase','m-box');stage.classList.add('m-'+mode);
+ if(animate&&!reduce){stage.classList.add('morph');clearTimeout(setMode.t);setMode.t=setTimeout(()=>stage.classList.remove('morph'),750)}
+ requestAnimationFrame(()=>{relayout();syncUI()});
+}
+function add(k,fromEl,quiet){
+ const f=F[k];if(items.length>=24){toast('Помещается до 24 стеблей');return Promise.resolve()}
+ const vi=(varIdx[k]=(varIdx[k]||0)+1)-1,id=f.ids[vi%f.ids.length];
+ const i=items.length,it={k,id,i,t:tiltFor(i),phi:i*137.5-theta,sc:.9+((i*53)%21)/100};items.push(it);
+ update();
+ return getCut(id,f.ov).then(info=>{
+  it.info=info;if(items.indexOf(it)<0)return;
+  if(!SC)computeScene();
+  const el=stemNode(it),p=proj(it,theta,SC);
+  if(canAnim&&!reduce){
+   let dx=0,dy=-SC.H*.5;
+   if(fromEl){const a=fromEl.getBoundingClientRect(),s=stage.getBoundingClientRect();dx=a.left+a.width/2-(s.left+SC.mx);dy=a.top+a.height*.8-(s.top+SC.my)}
+   el.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.35)',opacity:.2},{opacity:1,offset:.3},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.75,.25,1)'});
+   el.firstChild.animate([{transform:'rotate('+(p.lean-70)+'deg) scale(.7)'},{transform:'rotate('+(p.lean+6)+'deg) scale('+p.ds+')',offset:.75},{transform:p.tr}],{duration:1100,easing:'cubic-bezier(.2,.75,.25,1)'});
+  }
+  update();
+ }).catch(()=>{const j=items.indexOf(it);if(j>=0)items.splice(j,1);update();if(!quiet)toast('Фото не загрузилось — попробуйте ещё раз')});
+}
+function removeLast(){const it=items.pop();if(it&&it.el){const el=it.el;if(canAnim&&!reduce){el.animate([{opacity:1},{opacity:0,transform:'translateY(-40px)'}],{duration:350}).onfinish=()=>el.remove()}else el.remove()}update()}
 function clearAll(){while(items.length)removeLast();varIdx={}}
 let presetTok=0;
-async function runPreset(p,btn){
- const my=++presetTok;clearAll();
- [...document.querySelectorAll('#presets .chip')].forEach(c=>c.classList.toggle('on',c===btn));
- for(const k of p.seq){if(my!==presetTok)return;await add(k,null,true);await new Promise(r=>setTimeout(r,reduce?0:260))}
+async function runPreset(p){
+ const my=++presetTok;stopSpin();clearAll();theta=0;setMode(p.mode,p.col,true);
+ [...document.querySelectorAll('#presets .chip')].forEach(c=>c.classList.toggle('on',c.textContent===p.n));
+ await new Promise(r=>setTimeout(r,120));
+ for(const k of p.seq){if(my!==presetTok)return;await add(k,null,true);await new Promise(r=>setTimeout(r,reduce?0:240))}
+ return my===presetTok;
 }
 
+/* ---------- rotate: drag + 360 spin ---------- */
+let drag=null,spinning=false,spinRaf=0,spinLeft=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,.toolbar,.modes'))return;drag={x:e.clientX,t:theta,moved:false,id:e.pointerId};stopSpin()});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)>6){drag.moved=true;stage.classList.add('drag');try{stage.setPointerCapture(drag.id)}catch(_){}}if(drag.moved){theta=drag.t+dx*.6;applyTheta();$('#rotHint').style.opacity='0'}});
+const endDrag=()=>{drag=null;stage.classList.remove('drag')};
+stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
+function spinStep(){if(!spinning)return;const d=1.1;theta+=d;applyTheta();if(spinLeft>0){spinLeft-=d;if(spinLeft<=0){stopSpin();return}}spinRaf=requestAnimationFrame(spinStep)}
+function startSpin(deg){if(reduce||!items.length)return;spinning=true;spinLeft=deg||0;$('#spin').classList.add('on');$('#spin').setAttribute('aria-pressed','true');cancelAnimationFrame(spinRaf);spinRaf=requestAnimationFrame(spinStep)}
+function stopSpin(){spinning=false;cancelAnimationFrame(spinRaf);$('#spin').classList.remove('on');$('#spin').setAttribute('aria-pressed','false')}
+$('#spin').onclick=()=>{if(spinning)stopSpin();else startSpin(0)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpin()});
+
 /* ---------- panel ---------- */
-let wrapI=0;
+function price(){const counts={};items.forEach(it=>{counts[it.k]=(counts[it.k]||0)+1});let sum=0;Object.keys(counts).forEach(k=>sum+=F[k].price*counts[k]);const m=MODES[mode],c=mode==='vase'?0:COLS[col].p;if(items.length)sum+=m.p+c;return {counts,sum}}
 function update(){
- const counts={};items.forEach(it=>{counts[it.k]=(counts[it.k]||0)+1});
- const keys=Object.keys(counts);let sum=0,h='';
- keys.forEach(k=>{const p=F[k].price*counts[k];sum+=p;const th=trayImgs[k]?'<img src="'+trayImgs[k]+'" alt="">':'';h+='<li><span class="th">'+th+'</span><span class="nm">'+F[k].n+'</span><span class="q">×'+counts[k]+'</span><span class="pr">'+fmt(p)+'</span></li>'});
+ const {counts,sum}=price(),keys=Object.keys(counts);let h='';
+ keys.forEach(k=>{const p=F[k].price*counts[k];const th=trayImgs[k]?'<img src="'+trayImgs[k]+'" alt="">':'';h+='<li><span class="th">'+th+'</span><span class="nm">'+F[k].n+'</span><span class="q">×'+counts[k]+'</span><span class="pr">'+fmt(p)+'</span></li>'});
  if(!keys.length)h='<li class="empty">Пока пусто — выберите цветы внизу</li>';
- const W=WRAPS[wrapI];if(keys.length){sum+=W.p;h+='<li><span class="th"></span><span class="nm">'+W.n+'</span><span class="q"></span><span class="pr">'+fmt(W.p)+'</span></li>'}
+ else{const m=MODES[mode],cp=mode==='vase'?0:COLS[col].p;h+='<li><span class="th"></span><span class="nm">'+(mode==='paper'?'Бумага «'+COLS[col].n.toLowerCase()+'» и лента':mode==='box'?'Коробка «'+COLS[col].n.toLowerCase()+'»':'Керамическая ваза')+'</span><span class="q"></span><span class="pr">'+fmt(m.p+cp)+'</span></li>'}
  $('#comp').innerHTML=h;$('#total').textContent=fmt(sum);$('#cnt').textContent=items.length;
  $('#undo').disabled=$('#clear').disabled=!items.length;
  $('#hint').style.opacity=items.length>2?'0':'1';
- const card=$('#card').value.trim();
- const txt='Здравствуйте! Хочу букет из конструктора:\n'+keys.map(k=>F[k].n.toLowerCase()+' ×'+counts[k]).join(', ')+'\nПодача: '+W.n.toLowerCase()+(card?'\nОткрытка: «'+card+'»':'')+'\nСумма: '+fmt(sum);
+ const card=$('#card').value.trim(),pod=mode==='paper'?'букет в бумаге «'+COLS[col].n.toLowerCase()+'»':mode==='box'?'шляпная коробка «'+COLS[col].n.toLowerCase()+'»':'в керамической вазе';
+ const txt='Здравствуйте! Хочу букет из конструктора:\n'+keys.map(k=>F[k].n.toLowerCase()+' ×'+counts[k]).join(', ')+'\nПодача: '+pod+(card?'\nОткрытка: «'+card+'»':'')+'\nСумма: '+fmt(sum);
  $('#order').href=keys.length?'https://wa.me/?text='+encodeURIComponent(txt):'#atelier';
 }
-$('#order').addEventListener('click',e=>{if(!items.length){e.preventDefault();toast('Сначала добавьте цветы в вазу')}});
+function syncUI(){
+ [...$('#modes').children].forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+ [...$('#mopts').children].forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+ [...$('#cols').children].forEach((b,i)=>b.classList.toggle('on',i===col));
+ $('#colBox').style.display=mode==='vase'?'none':'';$('#colLbl').textContent=mode==='box'?'Цвет коробки':'Цвет бумаги';
+ $('#hint').innerHTML='Выбирайте цветы внизу — каждый <b>сам встанет</b> '+(mode==='vase'?'в вазу':mode==='box'?'в коробку':'в букет');
+ update();
+}
+$('#order').addEventListener('click',e=>{if(!items.length){e.preventDefault();toast('Сначала добавьте цветы')}});
 $('#undo').onclick=()=>{presetTok++;removeLast()};
-$('#clear').onclick=()=>{presetTok++;clearAll();[...document.querySelectorAll('#presets .chip')].forEach(c=>c.classList.remove('on'))};
+$('#clear').onclick=()=>{presetTok++;stopSpin();clearAll();[...document.querySelectorAll('#presets .chip')].forEach(c=>c.classList.remove('on'))};
 $('#card').addEventListener('input',update);
-WRAPS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(i===0?' on':'');b.innerHTML=w.n+'<small>'+w.d+' · '+fmt(w.p)+'</small>';b.onclick=()=>{wrapI=i;[...$('#wraps').children].forEach((x,j)=>x.classList.toggle('on',j===i));update()};$('#wraps').appendChild(b)});
-PRESETS.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p.n;b.onclick=()=>{runPreset(p,b);if(window.innerWidth<980)stage.scrollIntoView({behavior:'smooth',block:'start'})};$('#presets').appendChild(b)});
+Object.keys(MODES).forEach(m=>{
+ const b=document.createElement('button');b.type='button';b.dataset.m=m;b.textContent=MODES[m].n;b.onclick=()=>setMode(m,undefined,true);$('#modes').appendChild(b);
+ const o=document.createElement('button');o.type='button';o.className='opt';o.dataset.m=m;o.innerHTML=(m==='paper'?'Букет в бумаге':m==='vase'?'В вазе (без букета)':'В шляпной коробке')+'<small>'+MODES[m].d+' · '+fmt(MODES[m].p)+'</small>';o.onclick=()=>setMode(m,undefined,true);$('#mopts').appendChild(o);
+});
+COLS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.style.flexDirection='row';b.style.alignItems='center';b.innerHTML='<i class="sw" style="background:linear-gradient(135deg,'+c.c1+','+c.c2+')"></i>'+c.n+(c.p?' <small style="margin-left:6px">+'+fmt(c.p)+'</small>':'');b.onclick=()=>setMode(mode,i,false);$('#cols').appendChild(b)});
+PRESETS.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p.n;b.onclick=()=>{runPreset(p).then(ok=>{if(ok)startSpin(360)});if(window.innerWidth<980)stage.scrollIntoView({behavior:'smooth',block:'start'})};$('#presets').appendChild(b)});
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
 
 /* ---------- tray ---------- */
@@ -393,33 +462,34 @@ ORDER.forEach(k=>{const f=F[k],b=document.createElement('button');b.type='button
  getCut(f.ids[0],f.ov).then(info=>{const im=b.querySelector('img');im.src=info.url;if(info.cut)im.classList.add('cut');trayImgs[k]=info.url;update()}).catch(()=>{});
 });
 
-/* ---------- ready-made sets (static mini arrangements) ---------- */
+/* ---------- ready-made sets ---------- */
 const grid=$('#setsGrid');
-PRESETS.forEach(p=>{const counts={};p.seq.forEach(k=>counts[k]=(counts[k]||0)+1);const sum=Object.keys(counts).reduce((a,k)=>a+F[k].price*counts[k],0)+WRAPS[0].p;
+PRESETS.forEach(p=>{const counts={};p.seq.forEach(k=>counts[k]=(counts[k]||0)+1);const sum=Object.keys(counts).reduce((a,k)=>a+F[k].price*counts[k],0)+MODES[p.mode].p+(p.mode==='vase'?0:COLS[p.col].p);
+ const tag=p.mode==='paper'?'Букет':p.mode==='vase'?'В вазе':'В коробке';
  const a=document.createElement('article');a.className='set reveal';
- a.innerHTML='<div class="mini"></div><div class="bd"><h3>'+p.n+'</h3><p>'+p.why+'</p><p style="font-size:13px">'+Object.keys(counts).map(k=>F[k].n.toLowerCase()+' ×'+counts[k]).join(', ')+'</p><div class="ft"><b>'+fmt(sum)+'</b><button class="btn btn-ink" type="button" style="min-height:44px;padding:0 18px">Собрать</button></div></div>';
- a.querySelector('button').onclick=()=>{$('#atelier').scrollIntoView({behavior:'smooth'});setTimeout(()=>runPreset(p,[...document.querySelectorAll('#presets .chip')].find(c=>c.textContent===p.n)),500)};
+ a.innerHTML='<div class="mini"><span style="position:absolute;left:14px;top:14px;z-index:300;font-size:12px;font-weight:700;letter-spacing:.08em;background:rgba(246,243,239,.85);padding:6px 10px;border-radius:999px">'+tag+'</span></div><div class="bd"><h3>'+p.n+'</h3><p>'+p.why+'</p><p style="font-size:13px">'+Object.keys(counts).map(k=>F[k].n.toLowerCase()+' ×'+counts[k]).join(', ')+'</p><div class="ft"><b>'+fmt(sum)+'</b><button class="btn btn-ink" type="button" style="min-height:44px;padding:0 18px">Собрать</button></div></div>';
+ a.querySelector('button').onclick=()=>{$('#atelier').scrollIntoView({behavior:'smooth'});setTimeout(()=>runPreset(p).then(ok=>{if(ok)startSpin(360)}),500)};
  grid.appendChild(a);a._p=p;
 });
 function drawMini(a){
- const box=a.querySelector('.mini'),W=box.clientWidth,H=box.clientHeight,p=a._p;
- Promise.all([vaseP].concat(p.seq.map((k,i)=>getCut(F[k].ids[i%F[k].ids.length],F[k].ov)))).then(([v,...st])=>{
-  const vh=H*.36,vw=vh*v.w/v.h,cx=W/2,vt=H-vh-H*.05,my=vt+vh*.06;let h='';
-  st.forEach((info,i)=>{const k=p.seq[i],ang=angleFor(i)*.9,sh=H*F[k].hf*.7*(.92+((i*53)%21)/100)*(1-Math.min(1,Math.abs(ang)/55)*.16)+vh*.32,sw=sh*info.w/info.h;
-   h+='<div class="stem" style="left:'+cx+'px;top:'+(my+vh*.3)+'px;z-index:'+(10+i)+'"><div class="rot" style="transform:rotate('+ang+'deg)"><img src="'+info.url+'" alt=""'+(info.cut?'':' class="mb"')+' style="width:'+sw+'px;height:'+sh+'px;left:'+(-info.ax*sw)+'px;top:'+(-info.ay*sh)+'px;transform-origin:'+(info.ax*100)+'% '+(info.ay*100)+'%;--sdl:'+(-i)+'s"></div></div>'});
-  h+='<div class="vase" style="width:'+vw+'px;height:'+vh+'px;left:'+(cx-vw/2)+'px;top:'+vt+'px">'+vaseSVG()+'</div>';
-  box.innerHTML=h;
+ const box_=a.querySelector('.mini'),W=box_.clientWidth,H=box_.clientHeight,p=a._p;
+ Promise.all(p.seq.map((k,i)=>getCut(F[k].ids[i%F[k].ids.length],F[k].ov))).then(st=>{
+  const sc=scene(p.mode,COLS[p.col],W,H,H*.96,W/2);let h='';
+  const lay=(b,z)=>b?'<div class="layer" style="z-index:'+z+';left:'+b.x+'px;top:'+b.y+'px;width:'+b.w+'px;height:'+b.h+'px">'+b.html+'</div>':'';
+  h+=lay(sc.back,8);
+  st.forEach((info,i)=>{const k=p.seq[i],it={i,t:tiltFor(i),phi:i*137.5,sc:.9+((i*53)%21)/100},pr=proj(it,20,sc),sh=stemHeight(F[k],it,H*1.05,sc),sw=sh*info.w/info.h;
+   h+='<div class="stem" style="left:'+(sc.mx+pr.dx)+'px;top:'+sc.my+'px;z-index:'+pr.z+'"><div class="rot" style="transform:'+pr.tr+'"><img src="'+info.url+'" alt=""'+(info.cut?'':' class="mb"')+' style="width:'+sw+'px;height:'+sh+'px;left:'+(-info.ax*sw)+'px;top:'+(-info.ay*sh)+'px;transform-origin:'+(info.ax*100)+'% '+(info.ay*100)+'%;--sdl:'+(-i)+'s"></div></div>'});
+  h+=lay(sc.front,200);
+  box_.insertAdjacentHTML('beforeend',h);
  }).catch(()=>{});
 }
 
 /* ---------- boot ---------- */
-vaseP.then(v=>{vaseInfo=v;vaseEl.innerHTML=vaseSVG();layoutVase();
- const demo=()=>{if(!items.length)runPreset(PRESETS[0],[...document.querySelectorAll('#presets .chip')][0])};
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(demo,500)}},{threshold:.3});io.observe(stage)}else demo();
-}).catch(()=>{});
+syncUI();computeScene();
+const demo=()=>{if(!items.length)runPreset(PRESETS[0]).then(ok=>{if(ok)setTimeout(()=>startSpin(360),400)})};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(demo,400)}},{threshold:.3});io.observe(stage)}else demo();
 const rv=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target);if(e.target._p)drawMini(e.target)}}),{threshold:.12});rv.forEach(e=>io2.observe(e))}else rv.forEach(e=>{e.classList.add('in');if(e._p)drawMini(e)});
-update();
 }
 </script>
 </body>
