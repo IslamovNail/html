@@ -53,7 +53,7 @@ p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}img{display:
 .plinth .face{position:absolute;inset:6% 0 0 0;background:linear-gradient(90deg,#CFC9C1 0%,#DDD8D1 38%,#D3CEC6 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),-30px 30px 60px -30px rgba(38,33,29,.35)}
 .plinth .face::after{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
 .plinth .topf{position:absolute;left:0;right:0;top:0;height:6%;background:linear-gradient(180deg,#EFEBE6,#E2DDD6);box-shadow:inset 0 -1px 0 rgba(38,33,29,.08)}
-.vase{position:absolute;z-index:40;pointer-events:none;filter:drop-shadow(-10px 14px 14px rgba(38,33,29,.18))}
+.vase{position:absolute;z-index:40;pointer-events:none;filter:drop-shadow(-12px 6px 10px rgba(38,33,29,.22))}
 .vase img{width:100%;height:100%}
 .stems{position:absolute;inset:0;z-index:20}
 .stem{position:absolute;width:0;height:0}
@@ -273,7 +273,7 @@ const WRAPS=[{n:'В вазе',d:'ваза в подарок',p:3500},{n:'Кра�
 const cache={};let cutOK=true;
 function loadImg(src,cors){return new Promise((res,rej)=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src})}
 function smooth(a){return a*a*(3-2*a)}
-async function cutOut(id,w,ov){
+async function cutOut(id,w,ov,isV){
  const img=await loadImg(U(id,w),true);
  const W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;
  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
@@ -282,7 +282,7 @@ async function cutOut(id,w,ov){
  for(let j=0;j<H;j++){for(let ch=0;ch<3;ch++){let l=0,r=0;for(let i=0;i<B;i++){l+=d[(j*W+i)*4+ch];r+=d[(j*W+W-1-i)*4+ch]}rows[j*6+ch]=l/B;rows[j*6+3+ch]=r/B}}
  const R=8,sm=new Float32Array(H*6);
  for(let j=0;j<H;j++){const a=Math.max(0,j-R),b=Math.min(H-1,j+R);for(let k=0;k<6;k++){let s=0;for(let t=a;t<=b;t++)s+=rows[t*6+k];sm[j*6+k]=s/(b-a+1)}}
- let minX=W,minY=H,maxX=0,maxY=0;
+ let minX=W,minY=H,maxX=0,maxY=0,vX0=W,vY0=H,vX1=0,vY1=0;
  for(let j=0;j<H;j++){for(let i=0;i<W;i++){const t=i/(W-1),o=(j*W+i)*4;
   const b0=sm[j*6]*(1-t)+sm[j*6+3]*t,b1=sm[j*6+1]*(1-t)+sm[j*6+4]*t,b2=sm[j*6+2]*(1-t)+sm[j*6+5]*t;
   const p0=d[o],p1=d[o+1],p2=d[o+2];
@@ -290,7 +290,10 @@ async function cutOut(id,w,ov){
   let a=Math.min(1,Math.max(0,(Math.max(chm,dk*1.2)-9)/32));a=smooth(a);
   if(a>.02){d[o]=Math.max(0,Math.min(255,(p0-(1-a)*b0)/a));d[o+1]=Math.max(0,Math.min(255,(p1-(1-a)*b1)/a));d[o+2]=Math.max(0,Math.min(255,(p2-(1-a)*b2)/a))}
   d[o+3]=Math.round(a*255);
-  if(a>.18){if(i<minX)minX=i;if(i>maxX)maxX=i;if(j<minY)minY=j;if(j>maxY)maxY=j}}}
+  if(a>.18){if(i<minX)minX=i;if(i>maxX)maxX=i;if(j<minY)minY=j;if(j>maxY)maxY=j}
+  if(isV&&(p0+p1+p2-b0-b1-b2)/3>22){if(i<vX0)vX0=i;if(i>vX1)vX1=i;if(j<vY0)vY0=j;if(j>vY1)vY1=j}
+  if(isV&&(p0+p1+p2-b0-b1-b2)/3<=6){d[o+3]=0}}}
+ if(isV&&vX1>vX0){minX=vX0;maxX=vX1;minY=vY0;maxY=vY1}
  x.putImageData(D,0,0);
  if(maxX<=minX){minX=0;minY=0;maxX=W-1;maxY=H-1}
  let ax,ay;
@@ -302,7 +305,7 @@ async function cutOut(id,w,ov){
 }
 function getCut(id,ov,big){
  const key=id+(big?'b':'');
- if(!cache[key])cache[key]=(cutOK?cutOut(id,big?900:640,ov):Promise.reject()).catch(()=>{cutOK=false;return loadImg(U(id,big?900:640)).then(i=>({url:i.src,w:i.naturalWidth,h:i.naturalHeight,ax:ov?ov[0]/100:.5,ay:ov?ov[1]/100:.995,cut:false}))});
+ if(!cache[key])cache[key]=(cutOK?cutOut(id,big?900:640,ov,id===VASE):Promise.reject()).catch(()=>{cutOK=false;return loadImg(U(id,big?900:640)).then(i=>({url:i.src,w:i.naturalWidth,h:i.naturalHeight,ax:ov?ov[0]/100:.5,ay:ov?ov[1]/100:.995,cut:false}))});
  return cache[key];
 }
 
@@ -315,7 +318,7 @@ function layoutVase(){
  if(!vaseInfo)return;
  const S=stage.getBoundingClientRect(),P=plinth.getBoundingClientRect();
  const vh=Math.min(S.height*.3,P.width*.95),vw=vh*vaseInfo.w/vaseInfo.h;
- const cx=P.left-S.left+P.width*.5,top=P.top-S.top+P.height*.05-vh;
+ const cx=P.left-S.left+P.width*.5,top=P.top-S.top+P.height*.045-vh;
  vaseEl.style.width=vw+'px';vaseEl.style.height=vh+'px';vaseEl.style.left=(cx-vw/2)+'px';vaseEl.style.top=top+'px';
  mouth={x:cx,y:top+vh*.06,vh};
 }
