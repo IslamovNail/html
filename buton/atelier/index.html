@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бутон — собери свой букет</title>
+<meta name="description" content="Флористическое ателье «Бутон». Соберите букет сами: выбирайте цветы — они встают в вазу прямо на экране. Доставка за 60 минут.">
+<meta name="theme-color" content="#ECE8E3">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Marck+Script&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#ECE8E3;--wall2:#E3DED7;--ink:#26211D;--muted:#7A716A;--line:rgba(38,33,29,.14);--card:#F6F3EF;--accent:#9C3B3F;--head:'Cormorant Garamond',Georgia,serif;--script:'Great Vibes','Marck Script',cursive;--body:'Manrope',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:400;letter-spacing:.01em}
+p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:#F6F3EF}
+.btn-line{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.btn-line:hover{background:rgba(255,255,255,.5)}
+.btn:focus-visible,.fl:focus-visible,.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(236,232,227,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(38,33,29,.06)}
+.top .wrap{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.logo b{font-family:var(--head);font-weight:500;font-size:26px;letter-spacing:.22em}
+.logo span{font-family:var(--script);font-size:22px;color:var(--accent)}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{text-decoration:none;font-size:13px;font-weight:600;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:13px;color:#F6F3EF}
+@media (max-width:860px){.nav a:not(.btn){display:none}}
+
+/* atelier */
+.atelier{position:relative;background:radial-gradient(ellipse 60% 70% at 30% 20%,#F7F5F1 0%,rgba(247,245,241,0) 70%),linear-gradient(180deg,var(--wall) 0%,var(--wall2) 100%);overflow:hidden}
+.at-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;padding-top:18px;padding-bottom:26px}
+.stage{position:relative;height:min(78svh,760px);min-height:520px;user-select:none;-webkit-user-select:none}
+.title{position:absolute;left:0;top:4%;z-index:1;pointer-events:none;line-height:.82}
+.title .l1{display:block;font-family:var(--head);font-weight:300;font-size:clamp(56px,9vw,132px);letter-spacing:.06em;text-transform:uppercase}
+.title .l2{display:block;font-family:var(--script);font-size:clamp(70px,11vw,170px);margin:-.08em 0 0 .9em;color:var(--ink)}
+.title .l3{display:block;font-family:var(--head);font-weight:300;font-size:clamp(56px,9vw,132px);letter-spacing:.06em;text-transform:uppercase;margin-left:1.6em}
+.plinth{position:absolute;left:50%;bottom:0;width:min(46%,330px);height:30%;transform:translateX(-28%);z-index:5}
+.plinth .face{position:absolute;inset:14% 0 0 0;background:linear-gradient(90deg,#CFC9C1 0%,#DDD8D1 38%,#D3CEC6 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),-30px 30px 60px -30px rgba(38,33,29,.35)}
+.plinth .face::after{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.plinth .topf{position:absolute;left:0;right:0;top:0;height:14%;background:linear-gradient(180deg,#E9E5DF,#DCD7D0);transform:skewX(-28deg);transform-origin:0 100%}
+.vase{position:absolute;z-index:40;pointer-events:none;filter:drop-shadow(-10px 14px 14px rgba(38,33,29,.18))}
+.vase img{width:100%;height:100%}
+.stems{position:absolute;inset:0;z-index:20}
+.stem{position:absolute;width:0;height:0}
+.stem .rot{position:absolute;left:0;top:0;width:0;height:0}
+.stem img{position:absolute;max-width:none;animation:sway var(--sd,7s) ease-in-out infinite alternate;animation-delay:var(--sdl,0s);filter:drop-shadow(-6px 8px 10px rgba(38,33,29,.14))}
+.stem img.mb{mix-blend-mode:multiply;filter:none}
+@keyframes sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.hint{position:absolute;right:2%;top:8%;z-index:6;max-width:220px;font-family:var(--head);font-style:italic;font-size:21px;line-height:1.25;color:var(--muted);transition:opacity .5s}
+.hint b{font-family:var(--script);font-style:normal;font-weight:400;font-size:30px;color:var(--accent)}
+.toolbar{position:absolute;left:0;bottom:2%;z-index:60;display:flex;gap:8px;flex-wrap:wrap}
+.ibtn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(246,243,239,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-weight:600;font-size:13px;cursor:pointer}
+.ibtn:disabled{opacity:.4;cursor:default}
+.count{position:absolute;right:0;bottom:2%;z-index:60;text-align:right}
+.count b{display:block;font-family:var(--head);font-size:44px;line-height:1;font-weight:400}
+.count span{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+
+/* side panel */
+.panel{position:sticky;top:76px;background:rgba(246,243,239,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:18px;box-shadow:0 30px 60px -40px rgba(38,33,29,.4)}
+.panel h2{font-size:30px;line-height:1.05}
+.panel h2 i{font-family:var(--script);font-style:normal;color:var(--accent);font-size:1.15em}
+.panel .sub{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip.on,.chip:hover{background:var(--ink);color:#F6F3EF;border-color:var(--ink)}
+.lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.comp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto}
+.comp li{display:flex;align-items:center;gap:10px;font-size:14px}
+.comp li .th{width:30px;height:38px;flex:none;display:flex;align-items:flex-end;justify-content:center}
+.comp li .th img{max-height:38px;max-width:30px;width:auto}
+.comp li .nm{flex:1}
+.comp li .q{color:var(--muted);font-variant-numeric:tabular-nums}
+.comp li .pr{min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
+.comp .empty{color:var(--muted);font-style:italic;font-family:var(--head);font-size:18px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:transparent;border-radius:14px;padding:8px 12px;cursor:pointer;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.opt small{font-weight:500;color:var(--muted);font-size:11px}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.tot b{font-family:var(--head);font-size:38px;font-weight:500;line-height:1;white-space:nowrap}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+.cardta{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:500 16px/1.45 var(--body);background:rgba(255,255,255,.55);resize:vertical;min-height:58px;color:var(--ink)}
+.cardta:focus{outline:none;border-color:var(--ink)}
+
+/* tray */
+.tray-wrap{position:relative;z-index:70;padding:0 0 30px}
+.tray-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px}
+.tray-head h3{font-size:26px}
+.tray-head h3 i{font-family:var(--script);font-style:normal;color:var(--accent);font-size:1.2em}
+.tray-head p{font-size:13px;color:var(--muted)}
+.tray{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px;scrollbar-width:thin}
+.fl{flex:none;width:122px;scroll-snap-align:start;border:1px solid rgba(255,255,255,.75);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25));border-radius:20px;padding:10px 8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;transition:transform .25s,box-shadow .25s}
+@media (hover:hover){.fl:hover{transform:translateY(-6px);box-shadow:0 18px 30px -18px rgba(38,33,29,.45)}}
+.fl:active{transform:scale(.96)}
+.fl .pic{height:118px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.fl .pic img{max-height:118px;max-width:100%;width:auto;mix-blend-mode:multiply}
+.fl .pic img.cut{mix-blend-mode:normal}
+.fl b{font-size:14px;font-weight:600;line-height:1.2}
+.fl small{font-size:12px;color:var(--muted)}
+.fl .plus{font-size:12px;font-weight:700;color:var(--accent)}
+
+@media (max-width:980px){
+ .at-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .panel{position:relative;top:0}
+ .stage{height:min(70svh,620px);min-height:460px}
+ .hint{display:none}
+}
+@media (max-width:600px){
+ .wrap{padding:0 16px}
+ .stage{height:62svh;min-height:430px}
+ .title{top:2%}
+ .title .l2{margin-left:.4em}.title .l3{margin-left:.9em}
+ .plinth{width:58%;height:26%;transform:translateX(-36%)}
+ .count b{font-size:34px}
+ .fl{width:104px}.fl .pic{height:100px}.fl .pic img{max-height:100px}
+}
+
+/* sections */
+.sec{padding:90px 0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(40px,5.4vw,72px);line-height:.95;font-weight:300}
+.sec-head h2 i{font-family:var(--script);font-style:normal;color:var(--accent);font-size:1.1em}
+.sec-head p{max-width:380px;color:var(--muted)}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.set{background:var(--card);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.8)}
+.set .mini{position:relative;height:300px;background:linear-gradient(180deg,#EFECE7,#E2DDD6)}
+.set .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.set h3{font-size:30px;line-height:1}
+.set p{font-size:14px;color:var(--muted)}
+.set .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.set .ft b{font-family:var(--head);font-size:28px;font-weight:500;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.stp{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.stp .n{font-family:var(--script);font-size:44px;line-height:1;color:var(--accent)}
+.stp h3{font-size:28px}
+.stp p{color:var(--muted);font-size:15px}
+.contact{background:var(--ink);color:#EDE7E1;padding:90px 0}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:center}
+.contact h2{font-size:clamp(44px,6vw,84px);line-height:.95;font-weight:300}
+.contact h2 i{font-family:var(--script);font-style:normal;color:#E6B9B2;font-size:1.1em}
+.contact .btn-ink{background:#F6F3EF;color:var(--ink)}
+.contact .btn-line{box-shadow:inset 0 0 0 1px rgba(237,231,225,.3);color:#EDE7E1}
+.cbox{display:flex;flex-direction:column;gap:14px;min-width:240px}
+.cbox span{display:block;color:#A79E97;font-size:13px}
+footer{background:var(--ink);color:#8E857E;border-top:1px solid rgba(237,231,225,.1);padding:20px 0;font-size:12px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:90;background:var(--ink);color:#F6F3EF;border-radius:999px;padding:12px 20px;font-weight:600;font-size:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+<a class="logo" href="#"><b>БУТОН</b><span>atelier</span></a>
+<nav class="nav"><a href="#atelier">Собрать букет</a><a href="#sets">Композиции</a><a href="#how">Как мы работаем</a><a href="#contacts">Контакты</a><a class="btn btn-ink" href="#atelier">Заказать</a></nav>
+</div></header>
+
+<section class="atelier" id="atelier">
+<div class="wrap at-grid">
+<div>
+<div class="stage" id="stage">
+<h1 class="title" aria-label="Собери свой букет"><span class="l1">Собери</span><span class="l2">свой</span><span class="l3">букет</span></h1>
+<p class="hint" id="hint">Выбирайте цветы внизу — каждый <b>сам встанет</b> в вазу</p>
+<div class="stems" id="stems"></div>
+<div class="plinth" id="plinth"><div class="topf"></div><div class="face"></div></div>
+<div class="vase" id="vase"></div>
+<div class="toolbar"><button class="ibtn" type="button" id="undo" disabled>↶ Убрать последний</button><button class="ibtn" type="button" id="clear" disabled>Очистить</button></div>
+<div class="count"><b id="cnt">0</b><span>стеблей</span></div>
+</div>
+<div class="tray-wrap">
+<div class="tray-head"><h3>Цветы <i>сегодня</i></h3><p>Нажмите на цветок — он встанет в букет</p></div>
+<div class="tray" id="tray" role="list"></div>
+</div>
+</div>
+
+<aside class="panel" aria-label="Ваш букет">
+<div><p class="kicker">Ваш букет</p><h2>Флорист соберёт <i>точно так</i></h2></div>
+<div><p class="lbl" style="margin-bottom:8px">Или начните с идеи</p><div class="chips" id="presets"></div></div>
+<div><p class="lbl" style="margin-bottom:8px">Состав</p><ul class="comp" id="comp"></ul></div>
+<div><p class="lbl" style="margin-bottom:8px">Подача</p><div class="opts" id="wraps"></div></div>
+<div><p class="lbl" style="margin-bottom:8px">Текст открытки</p><textarea class="cardta" id="card" maxlength="200" placeholder="Например: «С днём рождения, мама»"></textarea></div>
+<div class="tot"><span style="font-weight:600">Итого</span><b id="total">0 ₸</b></div>
+<a class="btn btn-ink" id="order" href="#contacts" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+<p class="note">Пришлём фото готового букета перед отправкой. Доставка по городу — 60 минут.</p>
+</aside>
+</div>
+</section>
+
+<section class="sec" id="sets">
+<div class="wrap">
+<div class="sec-head reveal"><h2>Композиции <i>от флориста</i></h2><p>Нажмите «Собрать» — композиция встанет в вазу в конструкторе, и её можно изменить.</p></div>
+<div class="sets" id="setsGrid"></div>
+</div>
+</section>
+
+<section class="sec" id="how" style="padding-top:20px">
+<div class="wrap">
+<div class="sec-head reveal"><h2>Как мы <i>работаем</i></h2></div>
+<div class="steps">
+<div class="stp reveal"><span class="n">i.</span><h3>Вы собираете</h3><p>Выбираете цветы, подачу и пишете текст открытки. Цена видна сразу.</p></div>
+<div class="stp reveal"><span class="n">ii.</span><h3>Флорист повторяет</h3><p>Собираем ваш букет из утренней поставки — стебель к стеблю, как на экране.</p></div>
+<div class="stp reveal"><span class="n">iii.</span><h3>Фото перед отправкой</h3><p>Присылаем фото готового букета. Нравится — курьер выезжает, доставка за 60 минут.</p></div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contacts"><div class="wrap">
+<div style="display:flex;flex-direction:column;gap:20px;flex:1 1 420px">
+<h2>Подарите <i>красоту</i> сегодня</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-ink" href="https://wa.me/" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn btn-line" href="#atelier">Собрать букет</a></div>
+</div>
+<div class="cbox"><div><span>Адрес</span>[ВАШ АДРЕС]</div><div><span>Часы работы</span>Ежедневно 8:00–22:00</div><div><span>Телефон</span>[ВАШ ТЕЛЕФОН]</div></div>
+</div></section>
+<footer><div class="wrap"><span>© Флористическое ателье «Бутон»</span><span>Демо-сайт: бренд и цены — примеры · фото цветов: Unsplash</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+'use strict';
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';
+const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?w='+w+'&q=82&auto=format';
+const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const canAnim=!!Element.prototype.animate;
+
+/* Flowers (Unsplash, free license). hf = height of the stem on stage (share of stage height). ov = anchor override in % of the photo */
+const F={
+ ranun:{n:'Ранункулюс',ids:['1691600350942-a1b06c4b2113'],price:1300,hf:.56,days:'7–10 дней'},
+ rose:{n:'Роза белая',ids:['1610247672619-df289f408ff2'],price:1200,hf:.54,days:'7–10 дней'},
+ peony:{n:'Пион',ids:['1689108125176-96f7d5e9cd54'],price:2500,hf:.5,days:'5–7 дней',ov:[38,99]},
+ eust:{n:'Эустома',ids:['1691600351129-aa74efee2b18','1691600351105-f733568e8268'],price:1100,hf:.6,days:'10–14 дней'},
+ poppy:{n:'Мак',ids:['1623945743718-fb23660c1207','1623824079079-6f6c4bb53135','1623941008553-51eaffeae4c4'],price:900,hf:.6,days:'4–6 дней'},
+ amar:{n:'Гиппеаструм',ids:['1649219088222-33f44270bdcb'],price:2200,hf:.5,days:'10–14 дней'},
+ tulip:{n:'Тюльпан',ids:['1525310072745-f49212b5ac6d'],price:700,hf:.5,days:'5–7 дней',ov:[47,95]},
+ frees:{n:'Фрезия',ids:['1712309566108-85422f2466ff'],price:900,hf:.48,days:'7–10 дней'},
+ lily:{n:'Лилия',ids:['1580595999172-787970a962d8'],price:1800,hf:.42,days:'10–14 дней'},
+ orch:{n:'Орхидея',ids:['1611820135074-e2d0e3e92322'],price:2800,hf:.3,days:'14+ дней'},
+ dahl:{n:'Георгин',ids:['1636667447494-fbaffa50f34c'],price:1500,hf:.3,days:'5–7 дней'},
+ anth:{n:'Антуриум',ids:['1548031101-42105b053869'],price:1600,hf:.3,days:'14+ дней'},
+ carn:{n:'Гвоздика',ids:['1604391659919-0cb8c6bb0966'],price:600,hf:.3,days:'14–21 день'},
+ euc:{n:'Эвкалипт',ids:['1533038590840-1cde6e668a91'],price:300,hf:.55,days:'14+ дней'}
+};
+const ORDER=['ranun','poppy','rose','peony','eust','amar','tulip','frees','lily','orch','dahl','anth','carn','euc'];
+const VASE='1687191883721-257d8cad5b54';
+const PRESETS=[
+ {n:'Нежное утро',why:'Ранункулюсы, белые розы и эустома — мягко и светло.',seq:['euc','ranun','rose','eust','ranun','carn','rose','eust','ranun']},
+ {n:'Маковое поле',why:'Невесомые маки с эвкалиптом и фрезией — как с летнего луга.',seq:['euc','poppy','poppy','frees','poppy','poppy','euc','poppy']},
+ {n:'Икэбана',why:'Три акцента и воздух: гиппеаструм, антуриум и орхидея.',seq:['euc','amar','anth','orch']},
+ {n:'Белый сад',why:'Пионы, белые розы, лилия и фрезия — торжественно и чисто.',seq:['euc','peony','rose','lily','frees','peony','rose','euc']},
+ {n:'Яркий',why:'Георгины, антуриумы и тюльпаны — праздник с порога.',seq:['euc','dahl','tulip','anth','amar','dahl','tulip','anth']}
+];
+const WRAPS=[{n:'В вазе',d:'ваза в подарок',p:3500},{n:'Крафт',d:'бумага и лента',p:1000},{n:'Шляпная коробка',d:'с аквабоксом',p:3000},{n:'Без упаковки',d:'только лента',p:300}];
+
+/* ---------- cut-out engine: removes the light photo background in the browser ---------- */
+const cache={};let cutOK=true;
+function loadImg(src,cors){return new Promise((res,rej)=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+function smooth(a){return a*a*(3-2*a)}
+async function cutOut(id,w,ov){
+ const img=await loadImg(U(id,w),true);
+ const W=img.naturalWidth,H=img.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;
+ const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
+ const D=x.getImageData(0,0,W,H),d=D.data,B=Math.max(4,Math.round(W*.02));
+ const rows=new Float32Array(H*6);
+ for(let j=0;j<H;j++){for(let ch=0;ch<3;ch++){let l=0,r=0;for(let i=0;i<B;i++){l+=d[(j*W+i)*4+ch];r+=d[(j*W+W-1-i)*4+ch]}rows[j*6+ch]=l/B;rows[j*6+3+ch]=r/B}}
+ const R=8,sm=new Float32Array(H*6);
+ for(let j=0;j<H;j++){const a=Math.max(0,j-R),b=Math.min(H-1,j+R);for(let k=0;k<6;k++){let s=0;for(let t=a;t<=b;t++)s+=rows[t*6+k];sm[j*6+k]=s/(b-a+1)}}
+ let minX=W,minY=H,maxX=0,maxY=0;
+ for(let j=0;j<H;j++){for(let i=0;i<W;i++){const t=i/(W-1),o=(j*W+i)*4;
+  const b0=sm[j*6]*(1-t)+sm[j*6+3]*t,b1=sm[j*6+1]*(1-t)+sm[j*6+4]*t,b2=sm[j*6+2]*(1-t)+sm[j*6+5]*t;
+  const p0=d[o],p1=d[o+1],p2=d[o+2];
+  const dk=Math.max(0,(b0+b1+b2-p0-p1-p2)/3),chm=Math.max(Math.abs(p0-b0),Math.abs(p1-b1),Math.abs(p2-b2));
+  let a=Math.min(1,Math.max(0,(Math.max(chm,dk*1.2)-9)/32));a=smooth(a);
+  if(a>.02){d[o]=Math.max(0,Math.min(255,(p0-(1-a)*b0)/a));d[o+1]=Math.max(0,Math.min(255,(p1-(1-a)*b1)/a));d[o+2]=Math.max(0,Math.min(255,(p2-(1-a)*b2)/a))}
+  d[o+3]=Math.round(a*255);
+  if(a>.18){if(i<minX)minX=i;if(i>maxX)maxX=i;if(j<minY)minY=j;if(j>maxY)maxY=j}}}
+ x.putImageData(D,0,0);
+ if(maxX<=minX){minX=0;minY=0;maxX=W-1;maxY=H-1}
+ let ax,ay;
+ if(ov){ax=ov[0]/100*W;ay=ov[1]/100*H}else{let s=0,n=0;for(let j=maxY;j>=Math.max(minY,maxY-Math.round(H*.015));j--){for(let i=minX;i<=maxX;i++){if(d[(j*W+i)*4+3]>140){s+=i;n++}}}ax=n?s/n:(minX+maxX)/2;ay=maxY}
+ const pad=2;minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(W-1,maxX+pad);maxY=Math.min(H-1,Math.max(maxY,Math.round(ay))+pad);
+ const cw=maxX-minX+1,chh=maxY-minY+1,o=document.createElement('canvas');o.width=cw;o.height=chh;o.getContext('2d').drawImage(c,minX,minY,cw,chh,0,0,cw,chh);
+ const url=await new Promise(r=>o.toBlob(b=>r(b?URL.createObjectURL(b):o.toDataURL()),'image/png'));
+ return {url,w:cw,h:chh,ax:(ax-minX)/cw,ay:Math.min(1,(ay-minY)/chh),cut:true};
+}
+function getCut(id,ov,big){
+ const key=id+(big?'b':'');
+ if(!cache[key])cache[key]=(cutOK?cutOut(id,big?900:640,ov):Promise.reject()).catch(()=>{cutOK=false;return loadImg(U(id,big?900:640)).then(i=>({url:i.src,w:i.naturalWidth,h:i.naturalHeight,ax:ov?ov[0]/100:.5,ay:ov?ov[1]/100:.995,cut:false}))});
+ return cache[key];
+}
+
+/* ---------- stage ---------- */
+const stage=$('#stage'),stemsEl=$('#stems'),vaseEl=$('#vase'),plinth=$('#plinth');
+let vaseInfo=null,mouth={x:0,y:0},items=[],varIdx={};
+const vaseP=getCut(VASE,null);
+function angleFor(i){if(i===0)return 0;const k=Math.ceil(i/2),s=i%2?-1:1;return s*Math.min(50,5+k*7.5)+((i*37)%7-3)}
+function layoutVase(){
+ if(!vaseInfo)return;
+ const S=stage.getBoundingClientRect(),P=plinth.getBoundingClientRect();
+ const vh=Math.min(S.height*.3,P.width*1.05),vw=vh*vaseInfo.w/vaseInfo.h;
+ const cx=P.left-S.left+P.width*.5+P.width*.04,top=P.top-S.top+P.height*.12-vh;
+ vaseEl.style.width=vw+'px';vaseEl.style.height=vh+'px';vaseEl.style.left=(cx-vw/2)+'px';vaseEl.style.top=top+'px';
+ mouth={x:cx,y:top+vh*.06,vh};
+}
+function stemNode(it,i){
+ const S=stage.getBoundingClientRect(),info=it.info,f=F[it.k];
+ const ang=it.ang,depth=1-Math.min(1,Math.abs(ang)/55)*.16;
+ const h=S.height*f.hf*it.sc*depth*(S.width<600?.92:1)+mouth.vh*.35,w=h*info.w/info.h;
+ const el=it.el||document.createElement('div');el.className='stem';
+ el.style.left=(mouth.x+((i%3)-1)*mouth.vh*.04)+'px';el.style.top=(mouth.y+mouth.vh*.3)+'px';el.style.zIndex=String(10+Math.round(20-Math.abs(ang)/3)+i);
+ if(!it.el){el.innerHTML='<div class="rot"><img alt="'+f.n+'" draggable="false"'+(info.cut?'':' class="mb"')+'></div>';it.el=el;stemsEl.appendChild(el)}
+ const rot=el.firstChild,img=rot.firstChild;rot.style.transform='rotate('+ang+'deg)';
+ img.src=info.url;img.style.width=w+'px';img.style.height=h+'px';img.style.left=(-info.ax*w)+'px';img.style.top=(-info.ay*h)+'px';
+ img.style.transformOrigin=(info.ax*100)+'% '+(info.ay*100)+'%';img.style.setProperty('--sd',(6+(i%4))+'s');img.style.setProperty('--sdl',(-(i*1.3)%5)+'s');
+ return el;
+}
+function relayout(){layoutVase();items.forEach((it,i)=>stemNode(it,i))}
+let ro=null;if('ResizeObserver' in window){ro=new ResizeObserver(()=>relayout());ro.observe(stage)}else window.addEventListener('resize',relayout);
+
+let queue=Promise.resolve(),busy=0;
+function add(k,fromEl,quiet){
+ const f=F[k];if(items.length>=24){toast('В вазу помещается до 24 стеблей');return Promise.resolve()}
+ const vi=(varIdx[k]=(varIdx[k]||0)+1)-1,id=f.ids[vi%f.ids.length];
+ const idx=items.length,it={k,id,ang:angleFor(idx),sc:.9+((idx*53)%21)/100};items.push(it);
+ busy++;update();
+ return Promise.all([vaseP,getCut(id,f.ov)]).then(([,info])=>{
+  it.info=info;if(items.indexOf(it)<0){busy--;return}
+  const el=stemNode(it,items.indexOf(it));
+  if(canAnim&&!reduce){
+   let dx=0,dy=-stage.clientHeight*.5;
+   if(fromEl){const a=fromEl.getBoundingClientRect(),s=stage.getBoundingClientRect();dx=a.left+a.width/2-(s.left+mouth.x);dy=a.top+a.height*.8-(s.top+mouth.y)}
+   el.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(.35)',opacity:.2},{opacity:1,offset:.3},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.2,.75,.25,1)'});
+   el.firstChild.animate([{transform:'rotate('+(it.ang-70)+'deg)'},{transform:'rotate('+(it.ang+6)+'deg)',offset:.75},{transform:'rotate('+it.ang+'deg)'}],{duration:1100,easing:'cubic-bezier(.2,.75,.25,1)'});
+  }
+  busy--;update();
+ }).catch(()=>{busy--;items.splice(items.indexOf(it),1);update();if(!quiet)toast('Фото не загрузилось — попробуйте ещё раз')});
+}
+function removeLast(){const it=items.pop();if(it&&it.el){const el=it.el;if(canAnim&&!reduce){el.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-40px)'}],{duration:350}).onfinish=()=>el.remove()}else el.remove()}update()}
+function clearAll(){while(items.length)removeLast();varIdx={}}
+let presetTok=0;
+async function runPreset(p,btn){
+ const my=++presetTok;clearAll();
+ [...document.querySelectorAll('#presets .chip')].forEach(c=>c.classList.toggle('on',c===btn));
+ for(const k of p.seq){if(my!==presetTok)return;await add(k,null,true);await new Promise(r=>setTimeout(r,reduce?0:260))}
+}
+
+/* ---------- panel ---------- */
+let wrapI=0;
+function update(){
+ const counts={};items.forEach(it=>{counts[it.k]=(counts[it.k]||0)+1});
+ const keys=Object.keys(counts);let sum=0,h='';
+ keys.forEach(k=>{const p=F[k].price*counts[k];sum+=p;const th=trayImgs[k]?'<img src="'+trayImgs[k]+'" alt="">':'';h+='<li><span class="th">'+th+'</span><span class="nm">'+F[k].n+'</span><span class="q">×'+counts[k]+'</span><span class="pr">'+fmt(p)+'</span></li>'});
+ if(!keys.length)h='<li class="empty">Пока пусто — выберите цветы внизу</li>';
+ const W=WRAPS[wrapI];if(keys.length){sum+=W.p;h+='<li><span class="th"></span><span class="nm">'+W.n+'</span><span class="q"></span><span class="pr">'+fmt(W.p)+'</span></li>'}
+ $('#comp').innerHTML=h;$('#total').textContent=fmt(sum);$('#cnt').textContent=items.length;
+ $('#undo').disabled=$('#clear').disabled=!items.length;
+ $('#hint').style.opacity=items.length>2?'0':'1';
+ const card=$('#card').value.trim();
+ const txt='Здравствуйте! Хочу букет из конструктора:\n'+keys.map(k=>F[k].n.toLowerCase()+' ×'+counts[k]).join(', ')+'\nПодача: '+W.n.toLowerCase()+(card?'\nОткрытка: «'+card+'»':'')+'\nСумма: '+fmt(sum);
+ $('#order').href=keys.length?'https://wa.me/?text='+encodeURIComponent(txt):'#atelier';
+}
+$('#order').addEventListener('click',e=>{if(!items.length){e.preventDefault();toast('Сначала добавьте цветы в вазу')}});
+$('#undo').onclick=()=>{presetTok++;removeLast()};
+$('#clear').onclick=()=>{presetTok++;clearAll();[...document.querySelectorAll('#presets .chip')].forEach(c=>c.classList.remove('on'))};
+$('#card').addEventListener('input',update);
+WRAPS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(i===0?' on':'');b.innerHTML=w.n+'<small>'+w.d+' · '+fmt(w.p)+'</small>';b.onclick=()=>{wrapI=i;[...$('#wraps').children].forEach((x,j)=>x.classList.toggle('on',j===i));update()};$('#wraps').appendChild(b)});
+PRESETS.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p.n;b.onclick=()=>{runPreset(p,b);if(window.innerWidth<980)stage.scrollIntoView({behavior:'smooth',block:'start'})};$('#presets').appendChild(b)});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ---------- tray ---------- */
+const tray=$('#tray'),trayImgs={};
+ORDER.forEach(k=>{const f=F[k],b=document.createElement('button');b.type='button';b.className='fl';b.setAttribute('role','listitem');b.setAttribute('aria-label','Добавить: '+f.n+', '+fmt(f.price));
+ b.innerHTML='<span class="pic"><img alt="" src="'+U(f.ids[0],240)+'" loading="lazy"></span><b>'+f.n+'</b><small>'+fmt(f.price)+' · '+f.days+'</small><span class="plus">+ в букет</span>';
+ b.onclick=()=>{presetTok++;add(k,b.querySelector('img'))};tray.appendChild(b);
+ getCut(f.ids[0],f.ov).then(info=>{const im=b.querySelector('img');im.src=info.url;if(info.cut)im.classList.add('cut');trayImgs[k]=info.url;update()}).catch(()=>{});
+});
+
+/* ---------- ready-made sets (static mini arrangements) ---------- */
+const grid=$('#setsGrid');
+PRESETS.forEach(p=>{const counts={};p.seq.forEach(k=>counts[k]=(counts[k]||0)+1);const sum=Object.keys(counts).reduce((a,k)=>a+F[k].price*counts[k],0)+WRAPS[0].p;
+ const a=document.createElement('article');a.className='set reveal';
+ a.innerHTML='<div class="mini"></div><div class="bd"><h3>'+p.n+'</h3><p>'+p.why+'</p><p style="font-size:13px">'+Object.keys(counts).map(k=>F[k].n.toLowerCase()+' ×'+counts[k]).join(', ')+'</p><div class="ft"><b>'+fmt(sum)+'</b><button class="btn btn-ink" type="button" style="min-height:44px;padding:0 18px">Собрать</button></div></div>';
+ a.querySelector('button').onclick=()=>{$('#atelier').scrollIntoView({behavior:'smooth'});setTimeout(()=>runPreset(p,[...document.querySelectorAll('#presets .chip')].find(c=>c.textContent===p.n)),500)};
+ grid.appendChild(a);a._p=p;
+});
+function drawMini(a){
+ const box=a.querySelector('.mini'),W=box.clientWidth,H=box.clientHeight,p=a._p;
+ Promise.all([getCut(VASE,null)].concat(p.seq.map((k,i)=>getCut(F[k].ids[i%F[k].ids.length],F[k].ov)))).then(([v,...st])=>{
+  const vh=H*.34,vw=vh*v.w/v.h,cx=W/2,vt=H-vh-H*.06,my=vt+vh*.06;let h='';
+  st.forEach((info,i)=>{const k=p.seq[i],ang=angleFor(i)*.9,sh=H*F[k].hf*1.05*(.92+((i*53)%21)/100)*(1-Math.min(1,Math.abs(ang)/55)*.16)+vh*.35,sw=sh*info.w/info.h;
+   h+='<div class="stem" style="left:'+cx+'px;top:'+(my+vh*.3)+'px;z-index:'+(10+i)+'"><div class="rot" style="transform:rotate('+ang+'deg)"><img src="'+info.url+'" alt=""'+(info.cut?'':' class="mb"')+' style="width:'+sw+'px;height:'+sh+'px;left:'+(-info.ax*sw)+'px;top:'+(-info.ay*sh)+'px;transform-origin:'+(info.ax*100)+'% '+(info.ay*100)+'%;--sdl:'+(-i)+'s"></div></div>'});
+  h+='<div class="vase" style="width:'+vw+'px;height:'+vh+'px;left:'+(cx-vw/2)+'px;top:'+vt+'px"><img src="'+v.url+'" alt=""'+(v.cut?'':' style="mix-blend-mode:multiply"')+'></div>';
+  box.innerHTML=h;
+ }).catch(()=>{});
+}
+
+/* ---------- boot ---------- */
+vaseP.then(v=>{vaseInfo=v;vaseEl.innerHTML='<img src="'+v.url+'" alt="Белая керамическая ваза"'+(v.cut?'':' style="mix-blend-mode:multiply"')+'>';layoutVase();
+ const demo=()=>{if(!items.length)runPreset(PRESETS[0],[...document.querySelectorAll('#presets .chip')][0])};
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(demo,500)}},{threshold:.3});io.observe(stage)}else demo();
+}).catch(()=>{});
+const rv=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target);if(e.target._p)drawMini(e.target)}}),{threshold:.12});rv.forEach(e=>io2.observe(e))}else rv.forEach(e=>{e.classList.add('in');if(e._p)drawMini(e)});
+update();
+}
+</script>
+</body>
+</html>
