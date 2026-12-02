@@ -50,9 +50,9 @@ p{margin:0}a{color:inherit}button{font-family:inherit;color:inherit}img{display:
 .title .l2{display:block;font-family:var(--script);font-size:clamp(70px,11vw,170px);margin:-.08em 0 0 .9em;color:var(--ink)}
 .title .l3{display:block;font-family:var(--head);font-weight:300;font-size:clamp(56px,9vw,132px);letter-spacing:.06em;text-transform:uppercase;margin-left:1.6em}
 .plinth{position:absolute;left:50%;bottom:0;width:min(46%,330px);height:30%;transform:translateX(-28%);z-index:5}
-.plinth .face{position:absolute;inset:14% 0 0 0;background:linear-gradient(90deg,#CFC9C1 0%,#DDD8D1 38%,#D3CEC6 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),-30px 30px 60px -30px rgba(38,33,29,.35)}
+.plinth .face{position:absolute;inset:6% 0 0 0;background:linear-gradient(90deg,#CFC9C1 0%,#DDD8D1 38%,#D3CEC6 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),-30px 30px 60px -30px rgba(38,33,29,.35)}
 .plinth .face::after{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
-.plinth .topf{position:absolute;left:0;right:0;top:0;height:14%;background:linear-gradient(180deg,#E9E5DF,#DCD7D0);transform:skewX(-28deg);transform-origin:0 100%}
+.plinth .topf{position:absolute;left:0;right:0;top:0;height:6%;background:linear-gradient(180deg,#EFEBE6,#E2DDD6);box-shadow:inset 0 -1px 0 rgba(38,33,29,.08)}
 .vase{position:absolute;z-index:40;pointer-events:none;filter:drop-shadow(-10px 14px 14px rgba(38,33,29,.18))}
 .vase img{width:100%;height:100%}
 .stems{position:absolute;inset:0;z-index:20}
@@ -182,7 +182,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <div class="stems" id="stems"></div>
 <div class="plinth" id="plinth"><div class="topf"></div><div class="face"></div></div>
 <div class="vase" id="vase"></div>
-<div class="toolbar"><button class="ibtn" type="button" id="undo" disabled>↶ Убрать последний</button><button class="ibtn" type="button" id="clear" disabled>Очистить</button></div>
+<div class="toolbar"><button class="ibtn" type="button" id="undo" disabled>← Убрать последний</button><button class="ibtn" type="button" id="clear" disabled>Очистить</button></div>
 <div class="count"><b id="cnt">0</b><span>стеблей</span></div>
 </div>
 <div class="tray-wrap">
@@ -314,15 +314,15 @@ function angleFor(i){if(i===0)return 0;const k=Math.ceil(i/2),s=i%2?-1:1;return 
 function layoutVase(){
  if(!vaseInfo)return;
  const S=stage.getBoundingClientRect(),P=plinth.getBoundingClientRect();
- const vh=Math.min(S.height*.3,P.width*1.05),vw=vh*vaseInfo.w/vaseInfo.h;
- const cx=P.left-S.left+P.width*.5+P.width*.04,top=P.top-S.top+P.height*.12-vh;
+ const vh=Math.min(S.height*.3,P.width*.95),vw=vh*vaseInfo.w/vaseInfo.h;
+ const cx=P.left-S.left+P.width*.5,top=P.top-S.top+P.height*.05-vh;
  vaseEl.style.width=vw+'px';vaseEl.style.height=vh+'px';vaseEl.style.left=(cx-vw/2)+'px';vaseEl.style.top=top+'px';
  mouth={x:cx,y:top+vh*.06,vh};
 }
 function stemNode(it,i){
  const S=stage.getBoundingClientRect(),info=it.info,f=F[it.k];
  const ang=it.ang,depth=1-Math.min(1,Math.abs(ang)/55)*.16;
- const h=S.height*f.hf*it.sc*depth*(S.width<600?.92:1)+mouth.vh*.35,w=h*info.w/info.h;
+ const h=S.height*f.hf*.64*it.sc*depth*(S.width<600?.96:1)+mouth.vh*.32,w=h*info.w/info.h;
  const el=it.el||document.createElement('div');el.className='stem';
  el.style.left=(mouth.x+((i%3)-1)*mouth.vh*.04)+'px';el.style.top=(mouth.y+mouth.vh*.3)+'px';el.style.zIndex=String(10+Math.round(20-Math.abs(ang)/3)+i);
  if(!it.el){el.innerHTML='<div class="rot"><img alt="'+f.n+'" draggable="false"'+(info.cut?'':' class="mb"')+'></div>';it.el=el;stemsEl.appendChild(el)}
@@ -403,8 +403,8 @@ PRESETS.forEach(p=>{const counts={};p.seq.forEach(k=>counts[k]=(counts[k]||0)+1)
 function drawMini(a){
  const box=a.querySelector('.mini'),W=box.clientWidth,H=box.clientHeight,p=a._p;
  Promise.all([getCut(VASE,null)].concat(p.seq.map((k,i)=>getCut(F[k].ids[i%F[k].ids.length],F[k].ov)))).then(([v,...st])=>{
-  const vh=H*.34,vw=vh*v.w/v.h,cx=W/2,vt=H-vh-H*.06,my=vt+vh*.06;let h='';
-  st.forEach((info,i)=>{const k=p.seq[i],ang=angleFor(i)*.9,sh=H*F[k].hf*1.05*(.92+((i*53)%21)/100)*(1-Math.min(1,Math.abs(ang)/55)*.16)+vh*.35,sw=sh*info.w/info.h;
+  const vh=H*.36,vw=vh*v.w/v.h,cx=W/2,vt=H-vh-H*.05,my=vt+vh*.06;let h='';
+  st.forEach((info,i)=>{const k=p.seq[i],ang=angleFor(i)*.9,sh=H*F[k].hf*.7*(.92+((i*53)%21)/100)*(1-Math.min(1,Math.abs(ang)/55)*.16)+vh*.32,sw=sh*info.w/info.h;
    h+='<div class="stem" style="left:'+cx+'px;top:'+(my+vh*.3)+'px;z-index:'+(10+i)+'"><div class="rot" style="transform:rotate('+ang+'deg)"><img src="'+info.url+'" alt=""'+(info.cut?'':' class="mb"')+' style="width:'+sw+'px;height:'+sh+'px;left:'+(-info.ax*sw)+'px;top:'+(-info.ay*sh)+'px;transform-origin:'+(info.ax*100)+'% '+(info.ay*100)+'%;--sdl:'+(-i)+'s"></div></div>'});
   h+='<div class="vase" style="width:'+vw+'px;height:'+vh+'px;left:'+(cx-vw/2)+'px;top:'+vt+'px"><img src="'+v.url+'" alt=""'+(v.cut?'':' style="mix-blend-mode:multiply"')+'></div>';
   box.innerHTML=h;
