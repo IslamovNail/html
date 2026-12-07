@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bagzhan Beauty Studio — салон красоты в Шымкенте</title>
+<meta name="description" content="Макияж, причёски и образы в Шымкенте. Онлайн-запись к мастеру. Рыскулова 62б, BEKO CITY 2 этаж.">
+<meta property="og:title" content="Bagzhan Beauty Studio — Шымкент">
+<meta property="og:image" content="img/w4.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0908;--bg2:#141110;--line:rgba(214,178,122,.22);--gold:#d6b27a;--gold2:#f1d9ad;--txt:#efe7dc;--mut:#a39789;--red:#a3172a;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.02}
+h2{font-size:clamp(40px,6vw,76px)}
+h2 em,h1 em{font-style:italic;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1208;font-weight:700;font-size:15px;letter-spacing:.02em;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 30px rgba(214,178,122,.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(214,178,122,.35)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold)}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,backdrop-filter .3s}
+.nav.sc{background:rgba(11,9,8,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.04em}
+.logo b{font-weight:600;color:var(--gold2)}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:14px;color:var(--mut)}
+.nav ul a:hover{color:var(--txt)}
+.nav .btn{padding:11px 20px;font-size:14px}
+@media(max-width:860px){.nav ul{display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:110px 0 60px}
+.hero .wrap{display:contents}
+.hero-txt{padding-left:max(20px,calc((100vw - 1180px)/2))}
+.hero h1{font-size:clamp(54px,8.4vw,128px);margin:22px 0 26px}
+.hero p{max-width:470px;color:var(--mut);font-size:18px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.stats{display:flex;gap:42px;margin-top:56px}
+.stats b{display:block;font-family:var(--serif);font-size:44px;font-weight:500;color:var(--gold2);line-height:1}
+.stats span{font-size:13px;color:var(--mut)}
+.hero-art{position:relative;height:min(86vh,820px);margin-right:max(20px,calc((100vw - 1180px)/2))}
+.hero-art .main{position:absolute;inset:0 0 0 12%;border-radius:220px 220px 14px 14px;overflow:hidden}
+.hero-art .main img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero-art .main::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,9,8,.65))}
+.hero-art .mini{position:absolute;left:0;bottom:8%;width:38%;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:6px solid var(--bg);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.hero-art .mini img{width:100%;height:100%;object-fit:cover}
+.hero-art .tag{position:absolute;right:-6px;top:12%;background:var(--bg);border:1px solid var(--line);padding:14px 18px;border-radius:14px;font-size:13px;color:var(--mut)}
+.hero-art .tag b{display:block;color:var(--txt);font-size:15px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:96px}.hero-txt{padding:0 20px}.hero-art{height:72vh;margin:0 20px}.stats{gap:26px}}
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--serif);font-size:30px;font-style:italic;color:var(--gold)}
+.marq span{margin:0 28px;color:var(--mut);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.head p{max-width:400px;color:var(--mut)}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;border-radius:18px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,9,8,0) 35%,rgba(11,9,8,.92))}
+.card:hover img{transform:scale(1.06)}
+.card .in{padding:28px}
+.card h3{font-size:34px;margin-bottom:8px}
+.card p{color:#cbbfb0;font-size:14px;margin-bottom:16px}
+.card .pr{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.card .pr b{color:var(--gold2);font-weight:600}
+.card .pr button{color:var(--gold);font-weight:600}
+@media(max-width:900px){.svc{grid-template-columns:1fr}.card{min-height:380px}}
+/* masters */
+.masters{display:flex;gap:12px;flex-wrap:wrap}
+.m{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border:1px solid var(--line);border-radius:999px;transition:border-color .2s,background .2s}
+.m:hover{border-color:var(--gold);background:rgba(214,178,122,.06)}
+.m i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:20px;background:linear-gradient(135deg,#2a211c,#3c2d22);color:var(--gold2)}
+.m small{display:block;color:var(--mut);font-size:12px}
+/* gallery */
+.gal{columns:4 240px;column-gap:14px}
+.gal button{display:block;width:100%;margin-bottom:14px;border-radius:12px;overflow:hidden;position:relative}
+.gal img{width:100%;transition:transform .6s,filter .6s;filter:saturate(.92)}
+.gal button:hover img{transform:scale(1.04);filter:saturate(1.08)}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(5,4,4,.94);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-height:88vh;border-radius:10px}
+.lb .x{position:absolute;top:18px;right:22px;font-size:34px;color:var(--mut)}
+/* booking */
+.book{background:var(--bg2);border-block:1px solid var(--line)}
+.bk{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.steps{display:grid;gap:26px}
+.st h4{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mut);transition:all .2s}
+.chip:hover{color:var(--txt);border-color:rgba(214,178,122,.5)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1a1208;font-weight:600}
+.sum{margin-top:30px;padding:22px;border-radius:16px;border:1px dashed var(--line);color:var(--mut);font-size:15px}
+.sum b{color:var(--txt)}
+.bk-img{border-radius:220px 220px 16px 16px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:100px}
+.bk-img img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.bk{grid-template-columns:1fr}.bk-img{display:none}}
+/* contacts */
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ct>div{padding:30px;border:1px solid var(--line);border-radius:18px}
+.ct h3{font-size:30px;margin:10px 0 6px}
+.ct p{color:var(--mut)}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+footer{padding:40px 0 110px;color:var(--mut);font-size:13px;text-align:center}
+.fab{position:fixed;right:18px;bottom:18px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.35)}
+.demo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:49;background:rgba(20,17,16,.92);border:1px solid var(--line);backdrop-filter:blur(10px);padding:9px 16px;border-radius:999px;font-size:12px;color:var(--mut);white-space:nowrap}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marq div,.hero-art .main img{animation:none}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="wrap">
+ <a class="logo" href="#"><b>Bagzhan</b> Beauty</a>
+ <ul><li><a href="#svc">Услуги</a></li><li><a href="#team">Мастера</a></li><li><a href="#works">Работы</a></li><li><a href="#contacts">Контакты</a></li></ul>
+ <a class="btn" href="#book">Записаться</a>
+</div></nav>
+
+<header class="hero">
+ <div class="hero-txt">
+  <div class="eyebrow">Салон красоты · Шымкент</div>
+  <h1>Место, где <em>создают</em> красоту каждый день</h1>
+  <p>Вечерний и свадебный макияж, причёски и полные образы на қыз ұзату, той и фотосессию. Команда из 13 мастеров на Рыскулова и в BEKO CITY.</p>
+  <div class="cta"><a class="btn" href="#book">Записаться онлайн →</a><a class="btn ghost" href="#works">Смотреть работы</a></div>
+  <div class="stats"><div><b>26,9k</b><span>подписчиков</span></div><div><b>1 150+</b><span>работ в портфолио</span></div><div><b>13</b><span>мастеров</span></div></div>
+ </div>
+ <div class="hero-art">
+  <div class="main"><img src="img/w4.jpg" alt="Вечерний макияж Bagzhan Beauty Studio"></div>
+  <div class="mini"><img src="img/w3.jpg" alt="Образ невесты"></div>
+  <div class="tag"><b>Онлайн-запись</b>24/7, без переписки</div>
+ </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div>Макияж <span>✦</span> Причёски <span>✦</span> Образ невесты <span>✦</span> Қыз ұзату <span>✦</span> Фотосессии <span>✦</span> Укладки <span>✦</span> Макияж <span>✦</span> Причёски <span>✦</span> Образ невесты <span>✦</span> Қыз ұзату <span>✦</span> Фотосессии <span>✦</span> Укладки <span>✦</span></div></div>
+
+<section id="svc"><div class="wrap">
+ <div class="head rv"><div><div class="eyebrow">Услуги</div><h2>Ваш образ — <em>под ключ</em></h2></div><p>Выберите услугу, посмотрите работы мастера и запишитесь в пару касаний, без переписки и ожидания ответа.</p></div>
+ <div class="svc">
+  <div class="card rv"><img src="img/w2.jpg" alt=""><div class="in"><h3>Макияж</h3><p>Вечерний, дневной, фото-макияж. Стойкость на весь праздник.</p><div class="pr"><b>от ____ ₸</b><button data-s="Макияж">Записаться →</button></div></div></div>
+  <div class="card rv"><img src="img/w9.jpg" alt=""><div class="in"><h3>Причёски</h3><p>Собранные, локоны, укладки и плетения под любой образ.</p><div class="pr"><b>от ____ ₸</b><button data-s="Причёска">Записаться →</button></div></div></div>
+  <div class="card rv"><img src="img/w3.jpg" alt=""><div class="in"><h3>Образ невесты</h3><p>Макияж + причёска, пробный образ, выезд на той и қыз ұзату.</p><div class="pr"><b>от ____ ₸</b><button data-s="Образ невесты">Записаться →</button></div></div></div>
+ </div>
+</div></section>
+
+<section id="team" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><div><div class="eyebrow">Команда</div><h2>Наши <em>мастера</em></h2></div><p>У каждого мастера будет своя страница с работами, отзывами и свободными окнами.</p></div>
+ <div class="masters rv" id="masters"></div>
+</div></section>
+
+<section id="works" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><div><div class="eyebrow">Портфолио</div><h2>Работы <em>студии</em></h2></div><p>Фото подтягиваются из Instagram, новые работы появляются на сайте сами.</p></div>
+ <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap bk">
+ <div class="rv">
+  <div class="eyebrow">Онлайн-запись</div><h2 style="margin:14px 0 36px">Запишитесь <em>за минуту</em></h2>
+  <div class="steps">
+   <div class="st"><h4>1 · Услуга</h4><div class="chips" id="cS"></div></div>
+   <div class="st"><h4>2 · Мастер</h4><div class="chips" id="cM"></div></div>
+   <div class="st"><h4>3 · День</h4><div class="chips" id="cD"></div></div>
+   <div class="st"><h4>4 · Время</h4><div class="chips" id="cT"></div></div>
+  </div>
+  <div class="sum" id="sum">Выберите услугу, мастера и время — заявка сразу уйдёт администратору в WhatsApp.</div>
+  <div style="margin-top:22px"><a class="btn" id="go" href="#">Отправить заявку в WhatsApp →</a></div>
+ </div>
+ <div class="bk-img"><img src="img/w6.jpg" alt=""></div>
+</div></section>
+
+<section id="contacts"><div class="wrap">
+ <div class="head rv"><div><div class="eyebrow">Контакты</div><h2>Ждём <em>вас</em></h2></div></div>
+ <div class="ct rv">
+  <div><div class="eyebrow">Адрес 1</div><h3>Рыскулова 62б</h3><p>Шымкент</p></div>
+  <div><div class="eyebrow">Адрес 2</div><h3>BEKO CITY</h3><p>2 этаж</p></div>
+  <div><div class="eyebrow">Запись</div><h3><a href="https://wa.me/77009037070">+7 700 903 70 70</a></h3><p><a href="https://instagram.com/bagzhan_beauty_studio">@bagzhan_beauty_studio</a></p></div>
+ </div>
+</div></section>
+
+<footer>© Bagzhan Beauty Studio · Шымкент</footer>
+<a class="fab" href="https://wa.me/77009037070" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<div class="demo">Демо-версия сайта · сделано для Bagzhan Beauty Studio</div>
+<div class="lb" id="lb"><button class="x" id="lbx" aria-label="Закрыть">×</button><img id="lbi" alt=""></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var MASTERS=[['Аруна','Make up'],['Нурила','Make up'],['Фатима','Make up'],['Айнур','Make up'],['Балым','Make up'],['Балауса','Make up'],['Аяулы','Make up'],['Бексулу','Hair'],['Гульдана','Hair'],['Алия','Hair'],['Алина','Hair'],['Балнур','Hair'],['Жан','Мастер']];
+$('masters').innerHTML=MASTERS.map(function(m){return '<a class="m" href="#book" data-m="'+m[0]+'"><i>'+m[0][0]+'</i><span>'+m[0]+'<small>'+m[1]+'</small></span></a>'}).join('');
+var g='';for(var i=1;i<=10;i++)g+='<button data-i="'+i+'"><img loading="lazy" src="img/w'+i+'.jpg" alt="Работа студии '+i+'"></button>';$('gal').innerHTML=g;
+$('gal').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('lbi').src='img/w'+b.dataset.i+'.jpg';$('lb').classList.add('on')};
+$('lb').onclick=function(e){if(e.target!==$('lbi'))$('lb').classList.remove('on')};
+var S={s:null,m:null,d:null,t:null};
+function chips(el,arr,key){el.innerHTML=arr.map(function(v){return '<button class="chip" data-v="'+v+'">'+v+'</button>'}).join('');el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(el.children,function(c){c.classList.toggle('on',c===b)});S[key]=b.dataset.v;upd()}}
+var days=[],D=new Date(),W=['вс','пн','вт','ср','чт','пт','сб'];for(var k=0;k<7;k++){var x=new Date(D);x.setDate(D.getDate()+k);days.push((k===0?'Сегодня':k===1?'Завтра':W[x.getDay()])+', '+x.getDate()+'.'+String(x.getMonth()+1).padStart(2,'0'))}
+chips($('cS'),['Макияж','Причёска','Образ невесты','Макияж + причёска','Укладка'],'s');
+chips($('cM'),['Любой мастер'].concat(MASTERS.map(function(m){return m[0]})),'m');
+chips($('cD'),days,'d');
+chips($('cT'),['09:00','10:30','12:00','13:30','15:00','16:30','18:00','19:30'],'t');
+function pick(el,v){[].forEach.call(el.children,function(c){if(c.dataset.v===v)c.click()})}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-s],[data-m]');if(!a)return;if(a.dataset.s)pick($('cS'),a.dataset.s);if(a.dataset.m)pick($('cM'),a.dataset.m);$('book').scrollIntoView({behavior:'smooth'})});
+function upd(){var t='Здравствуйте! Хочу записаться в Bagzhan Beauty Studio.'+(S.s?'\nУслуга: '+S.s:'')+(S.m?'\nМастер: '+S.m:'')+(S.d?'\nДень: '+S.d:'')+(S.t?'\nВремя: '+S.t:'');
+ $('sum').innerHTML=S.s?'<b>'+S.s+'</b>'+(S.m?' · '+S.m:'')+(S.d?' · '+S.d:'')+(S.t?' в <b>'+S.t+'</b>':''):'Выберите услугу, мастера и время — заявка сразу уйдёт администратору в WhatsApp.';
+ $('go').href='https://wa.me/77009037070?text='+encodeURIComponent(t)}
+upd();
+addEventListener('scroll',function(){$('nav').classList.toggle('sc',scrollY>30)},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+[].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
