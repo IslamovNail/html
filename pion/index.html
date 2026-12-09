@@ -84,6 +84,17 @@ section{padding:90px 0}
 .q{min-width:76px;padding:14px 10px;border-radius:16px;border:1px solid var(--line);text-align:center;transition:all .2s}
 .q b{display:block;font-family:var(--serif);font-size:30px;line-height:1}
 .q span{font-size:12px;color:var(--mut)}
+.mix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
+.mx{padding:12px;border-radius:16px;border:1px solid var(--line);text-align:left;transition:all .2s}
+.mx.on{border-color:var(--ink);box-shadow:0 8px 20px -12px rgba(0,0,0,.35)}
+.mx .dots{display:flex;margin-bottom:8px}
+.mx .dots i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-right:-6px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.mx b{display:block;font-size:14px}
+.mx span{font-size:11px;color:var(--mut)}
+.split{font-size:14px;color:var(--mut);margin:12px 0 0;min-height:20px}
+.split i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:middle}
+.lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--mut);margin-top:22px}
+@media(max-width:600px){.mix{grid-template-columns:repeat(2,1fr)}}
 .q.on{background:var(--blue2);border-color:var(--blue)}
 .total{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
 .total b{font-family:var(--serif);font-size:56px;font-weight:600;line-height:1}
@@ -143,8 +154,8 @@ footer{padding:50px 0 110px;text-align:center;color:var(--mut);font-size:14px}
   <div class="in">
    <div class="eyebrow">Розы поштучно · 350 ₸</div>
    <h2>Соберите <em>свой</em> букет</h2>
-   <p>Выберите количество роз — цена посчитается сразу, а заказ уйдёт флористу в WhatsApp.</p>
-   <div class="qty" id="qty"></div>
+   <p>Выберите количество и сочетание из трёх цветов, которые дополняют друг друга. Цена посчитается сразу, а заказ уйдёт флористу в WhatsApp.</p>
+   <div class="lbl">1 · Количество</div><div class="qty" id="qty" style="margin-top:12px"></div><div class="lbl" style="margin:0 0 12px">2 · Сочетание из 3 цветов</div><div class="mix" id="mix"></div><div class="split" id="split"></div><div style="height:18px"></div>
    <div class="total"><b id="sum">17 850 ₸</b><span id="cnt">51 роза</span></div>
    <a class="btn wa" id="rosego" href="#">Заказать в WhatsApp →</a>
   </div>
@@ -187,10 +198,24 @@ $('grid').innerHTML=P.map(function(x){var pr=x.p?money(x.p):'Цена по за�
 $('filters').innerHTML=F.map(function(f,i){return '<button class="f'+(i?'':' on')+'" data-i="'+i+'">'+f[0]+'</button>'}).join('');
 $('filters').onclick=function(e){var b=e.target.closest('.f');if(!b)return;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});var f=F[+b.dataset.i];
  [].forEach.call($('grid').children,function(c){var p=+c.dataset.p,ok=f[1]<0?p===0:(f[0]==='Все'||(p>f[1]&&p<=f[2]));c.classList.toggle('hide',!ok)})};
+var MIX=[
+ {n:'Нежность',d:'белый · пудра · розовый',c:[['белые','#fbf7f2'],['пудровые','#f3cfc6'],['розовые','#e79bb0']]},
+ {n:'Страсть',d:'красный · бордо · белый',c:[['красные','#c8102e'],['бордовые','#6e0f23'],['белые','#fbf7f2']]},
+ {n:'Персик',d:'персик · крем · коралл',c:[['персиковые','#f6b98f'],['кремовые','#f6e7c8'],['коралловые','#ef7b6a']]},
+ {n:'Лаванда',d:'лаванда · белый · сирень',c:[['лавандовые','#c8b6e2'],['белые','#fbf7f2'],['сиреневые','#9a7cc7']]},
+ {n:'Закат',d:'жёлтый · оранж · красный',c:[['жёлтые','#f7d04a'],['оранжевые','#f08a3c'],['красные','#c8102e']]},
+ {n:'Классика',d:'один цвет',c:[['розовые','#e79bb0']]}
+],mix=0;
+function parts(n,k){var b=Math.floor(n/k),r=n-b*k,a=[];for(var i=0;i<k;i++)a.push(b+(i<r?1:0));return a}
+$('mix').innerHTML=MIX.map(function(m,i){return '<button class="mx'+(i===mix?' on':'')+'" data-m="'+i+'"><div class="dots">'+m.c.map(function(c){return '<i style="background:'+c[1]+'"></i>'}).join('')+'</div><b>'+m.n+'</b><span>'+m.d+'</span></button>'}).join('');
+$('mix').onclick=function(e){var b=e.target.closest('.mx');if(!b)return;mix=+b.dataset.m;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});upd()};
 var Q=[15,21,31,51,101],sel=51;
 function word(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'роза':(a>=2&&a<=4&&(b<12||b>14))?'розы':'роз'}
 $('qty').innerHTML=Q.map(function(q){return '<button class="q'+(q===sel?' on':'')+'" data-q="'+q+'"><b>'+q+'</b><span>'+money(q*350)+'</span></button>'}).join('');
-function upd(){$('sum').textContent=money(sel*350);$('cnt').textContent=sel+' '+word(sel);$('rosego').href=wa('Здравствуйте! Хочу букет из '+sel+' '+word(sel)+' за '+money(sel*350)+'.')}
+function upd(){var m=MIX[mix],p=parts(sel,m.c.length),desc=m.c.map(function(c,i){return p[i]+' '+c[0]}).join(', ');
+ $('sum').textContent=money(sel*350);$('cnt').textContent=sel+' '+word(sel);
+ $('split').innerHTML=m.c.map(function(c,i){return '<i style="background:'+c[1]+';box-shadow:0 0 0 1px #ddd"></i>'+p[i]+' '+c[0]}).join('');
+ $('rosego').href=wa('Здравствуйте! Хочу букет из '+sel+' '+word(sel)+' за '+money(sel*350)+'. Сочетание «'+m.n+'»: '+desc+'.')}
 $('qty').onclick=function(e){var b=e.target.closest('.q');if(!b)return;sel=+b.dataset.q;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});upd()};upd();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
 [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
